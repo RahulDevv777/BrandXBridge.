@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>NRC App Launch — Review Assets</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Outfit']}}}}</script>
+<style>
+:root{color-scheme:dark} html,body{background:#06030C;font-family:'Outfit',sans-serif;color:rgba(255,255,255,.92)}
+.glass{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);backdrop-filter:blur(20px)}
+.glass-strong{background:rgba(10,5,20,.6);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(30px)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;opacity:0}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-20 glass-strong px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <a href="brand-campaigns.html" class="text-[13px] text-white/50 hover:text-white/90 transition px-3 py-1.5 rounded-full hover:bg-white/5">← Back</a>
+      <div><h1 class="text-xl font-medium tracking-tight">NRC App Launch</h1><p class="text-[12px] text-yellow-400/80 mt-0.5 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse"></span> Reviewing Assets</p></div>
+    </div>
+    <div class="flex gap-2 text-[13px]">
+      <span class="px-4 py-2 text-white/50">3 pending reviews</span>
+      <button class="bg-white text-[#0A0514] px-4 py-2 rounded-full font-medium hover:bg-white/90 transition">
+        Approve All
+      </button>
+    </div>
+  </header>
+  
+  <main class="p-6 sm:p-8 space-y-6 max-w-7xl mx-auto w-full">
+    <!-- Filters -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-2 fade-in" style="animation-delay: 0s">
+      <button class="px-4 py-1.5 rounded-full bg-white/10 text-white text-[12px] whitespace-nowrap">Pending (3)</button>
+      <button class="px-4 py-1.5 rounded-full border border-white/10 text-white/60 hover:text-white hover:bg-white/5 transition text-[12px] whitespace-nowrap">Approved (12)</button>
+      <button class="px-4 py-1.5 rounded-full border border-white/10 text-white/60 hover:text-white hover:bg-white/5 transition text-[12px] whitespace-nowrap">Requires Edit (1)</button>
+    </div>
+
+    <!-- Asset Review Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 pt-4">
+      
+      <!-- Review Card 1 -->
+      <div class="glass rounded-2xl overflow-hidden flex flex-col fade-in" style="animation-delay: 0.1s">
+        <!-- Mock Video Player -->
+        <div class="h-64 bg-white/5 relative flex items-center justify-center border-b border-white/10 group cursor-pointer">
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition"></div>
+          <svg class="w-12 h-12 text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition z-10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <div class="absolute bottom-2 right-2 px-2 py-1 bg-black/60 backdrop-blur rounded text-[10px] text-white">0:45</div>
+        </div>
+        
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="https://ui-avatars.com/api/?name=Ananya+P&background=random&color=fff" class="w-8 h-8 rounded-full">
+            <div><div class="text-[14px] font-medium text-white/90">Ananya Pandey</div><div class="text-[11px] text-white/40">Instagram Reel</div></div>
+          </div>
+          <p class="text-[12px] text-white/60 flex-1 line-clamp-3">"Running with the new NRC app has completely changed my routine! Here's a quick 5k morning run powered by Nike. Let me know what you guys think about the pacing feature! #Nike #NRC"</p>
+          
+          <div class="flex gap-2 mt-5">
+            <button class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[12px] text-white transition text-center text-red-400">Reject</button>
+            <button class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[12px] text-white transition text-center">Request Edit</button>
+            <button class="flex-1 py-2 rounded-xl bg-green-400/20 text-green-400 font-medium hover:bg-green-400/30 text-[12px] transition text-center">Approve</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Card 2 -->
+      <div class="glass rounded-2xl overflow-hidden flex flex-col fade-in" style="animation-delay: 0.2s">
+        <!-- Mock Video Player -->
+        <div class="h-64 bg-white/5 relative flex items-center justify-center border-b border-white/10 group cursor-pointer">
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition"></div>
+          <svg class="w-12 h-12 text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition z-10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <div class="absolute bottom-2 right-2 px-2 py-1 bg-black/60 backdrop-blur rounded text-[10px] text-white">0:59</div>
+        </div>
+        
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="https://ui-avatars.com/api/?name=Samir+B&background=random&color=fff" class="w-8 h-8 rounded-full">
+            <div><div class="text-[14px] font-medium text-white/90">Samir Bose</div><div class="text-[11px] text-white/40">YouTube Shorts</div></div>
+          </div>
+          <p class="text-[12px] text-white/60 flex-1 line-clamp-3">"Unboxing the latest gear and syncing it up with the NRC app. The guided runs are insane. Watch till the end for the sprint challenge."</p>
+          
+          <div class="flex gap-2 mt-5">
+            <button class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[12px] text-white transition text-center text-red-400">Reject</button>
+            <button class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[12px] text-white transition text-center">Request Edit</button>
+            <button class="flex-1 py-2 rounded-xl bg-green-400/20 text-green-400 font-medium hover:bg-green-400/30 text-[12px] transition text-center">Approve</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Card 3 -->
+      <div class="glass rounded-2xl overflow-hidden flex flex-col fade-in" style="animation-delay: 0.3s">
+        <!-- Mock Video Player -->
+        <div class="h-64 bg-white/5 relative flex items-center justify-center border-b border-white/10 group cursor-pointer">
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition"></div>
+          <svg class="w-12 h-12 text-white opacity-80 group-hover:opacity-100 group-hover:scale-110 transition z-10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          <div class="absolute bottom-2 right-2 px-2 py-1 bg-black/60 backdrop-blur rounded text-[10px] text-white">0:15</div>
+        </div>
+        
+        <div class="p-5 flex-1 flex flex-col">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="https://ui-avatars.com/api/?name=Zara+K&background=random&color=fff" class="w-8 h-8 rounded-full">
+            <div><div class="text-[14px] font-medium text-white/90">Zara Khan</div><div class="text-[11px] text-white/40">TikTok</div></div>
+          </div>
+          <p class="text-[12px] text-white/60 flex-1 line-clamp-3">"POV: you just discovered the best running app of 2026. 🏃‍♀️✨ #NRC #RunningClub"</p>
+          
+          <div class="flex gap-2 mt-5">
+            <button class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[12px] text-white transition text-center text-red-400">Reject</button>
+            <button class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[12px] text-white transition text-center">Request Edit</button>
+            <button class="flex-1 py-2 rounded-xl bg-green-400/20 text-green-400 font-medium hover:bg-green-400/30 text-[12px] transition text-center">Approve</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+</body>
+</html>

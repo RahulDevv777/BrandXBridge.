@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#0A0514"/>
+  <title>Campaign Assets — BrandXBridge</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Outfit', 'ui-sans-serif', 'system-ui'] },
+          colors: {
+            bxb: { ink: '#0A0514', inkDeep: '#06030C', violet: '#6D28D9', glow: '#8B5CF6' }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    :root { color-scheme: dark; }
+    html, body { background: #06030C; }
+    body {
+      font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+      color: rgba(255, 255, 255, 0.92);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    ::selection { background: rgba(168, 85, 247, 0.4); color: #fff; }
+    
+    .glass {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(20px) saturate(140%);
+    }
+    
+    .glass-strong {
+      background: rgba(10, 5, 20, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      backdrop-filter: blur(30px) saturate(160%);
+    }
+    
+    .asset-card {
+      animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: none; }
+    }
+    
+    .asset-card:nth-child(1) { animation-delay: 0.1s; }
+    .asset-card:nth-child(2) { animation-delay: 0.2s; }
+    .asset-card:nth-child(3) { animation-delay: 0.3s; }
+    .asset-card:nth-child(4) { animation-delay: 0.4s; }
+    
+    /* Background Glow */
+    .ambient-glow {
+      position: absolute;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(139,92,246,0.08) 0%, rgba(6,3,12,0) 70%);
+      top: -30vw;
+      right: -20vw;
+      z-index: -1;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col relative">
+  <div class="ambient-glow"></div>
+
+  <!-- Top Nav -->
+  <header class="glass sticky top-0 z-40 border-b border-white/[0.06]">
+    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a href="campaigns.html" class="w-10 h-10 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors text-white/70 hover:text-white">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+        <div>
+          <h1 class="text-[11px] font-medium text-white/40 uppercase tracking-widest mb-1">Asset Library</h1>
+          <h2 class="text-xl font-medium tracking-tight text-white/95 leading-none" id="header-campaign-name">Brand Campaign</h2>
+        </div>
+      </div>
+      <div class="flex items-center gap-4">
+        <button class="px-5 py-2.5 rounded-full bg-white text-[#0A0514] text-[13px] font-semibold hover:bg-white/90 hover:-translate-y-0.5 transition-all shadow-[0_4px_14px_rgba(255,255,255,0.1)] flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Download All (1.2 GB)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl mx-auto w-full px-6 py-12 pb-24">
+    
+    <!-- Briefing Panel -->
+    <div class="glass rounded-3xl p-8 mb-12 flex flex-col md:flex-row gap-8 items-start asset-card border-l-2 border-l-purple-500">
+      <div class="flex-1">
+        <h3 class="text-2xl font-medium mb-3">Welcome to the Campaign</h3>
+        <p class="text-white/50 text-[15px] leading-relaxed mb-6">
+          You are now officially part of this campaign. Below you will find all the required assets, brand guidelines, and B-roll clips you can use in your content. Make sure to adhere to the brand safety guidelines to ensure your video gets verified instantly by our AI engine.
+        </p>
+        <div class="flex gap-4">
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 flex-1">
+            <div class="text-[11px] text-white/40 uppercase tracking-wider mb-1">Tracking Link (Mandatory)</div>
+            <div class="flex items-center justify-between gap-3">
+              <code class="text-[13px] text-purple-400 font-mono select-all">bxb.link/ref/cr_8291a</code>
+              <button class="text-white/40 hover:text-white transition" title="Copy Link">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-xl p-4 flex-1">
+            <div class="text-[11px] text-white/40 uppercase tracking-wider mb-1">Required Hashtags</div>
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-[13px] text-white/80 font-medium select-all">#BrandXBridge #Collab #Ad</span>
+              <button class="text-white/40 hover:text-white transition" title="Copy Tags">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="w-full md:w-72 bg-[#0A0514]/50 rounded-2xl p-6 border border-white/5">
+        <h4 class="text-[13px] font-medium text-white/80 uppercase tracking-widest mb-4">Do's & Don'ts</h4>
+        <ul class="space-y-3">
+          <li class="flex gap-3 text-[13px] text-white/60"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" class="shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg> Mention the product in the first 3s</li>
+          <li class="flex gap-3 text-[13px] text-white/60"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2" class="shrink-0 mt-0.5"><polyline points="20 6 9 17 4 12"/></svg> Ensure clear lighting on the logo</li>
+          <li class="flex gap-3 text-[13px] text-white/60"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" class="shrink-0 mt-0.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> No background noise/music</li>
+          <li class="flex gap-3 text-[13px] text-white/60"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2" class="shrink-0 mt-0.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg> Do not cover the logo with stickers</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Section: Brand Assets -->
+    <div class="mb-12">
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl font-medium tracking-tight">Brand Assets</h3>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Asset Item -->
+        <div class="asset-card glass rounded-[1.25rem] p-4 group cursor-pointer hover:bg-white/[0.06] transition-colors relative overflow-hidden">
+          <div class="aspect-square bg-white/5 rounded-xl mb-4 flex items-center justify-center p-8 group-hover:bg-white/10 transition">
+            <svg class="w-full h-full opacity-60 group-hover:opacity-100 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[14px] font-medium text-white/90">Primary Logo</div>
+              <div class="text-[11px] text-white/40">SVG, PNG (Transparent)</div>
+            </div>
+            <button class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="asset-card glass rounded-[1.25rem] p-4 group cursor-pointer hover:bg-white/[0.06] transition-colors relative overflow-hidden">
+          <div class="aspect-square bg-white/5 rounded-xl mb-4 flex items-center justify-center p-8 group-hover:bg-white/10 transition">
+            <svg class="w-full h-full opacity-60 group-hover:opacity-100 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[14px] font-medium text-white/90">Product Shots</div>
+              <div class="text-[11px] text-white/40">24 Images (Hi-Res)</div>
+            </div>
+            <button class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="asset-card glass rounded-[1.25rem] p-4 group cursor-pointer hover:bg-white/[0.06] transition-colors relative overflow-hidden">
+          <div class="aspect-square bg-white/5 rounded-xl mb-4 flex flex-col items-center justify-center gap-2 group-hover:bg-white/10 transition">
+            <div class="w-16 h-8 bg-[#ff3366] rounded-md shadow-lg rotate-12"></div>
+            <div class="w-16 h-8 bg-[#00e676] rounded-md shadow-lg -rotate-6 -mt-4"></div>
+            <div class="w-16 h-8 bg-[#2979ff] rounded-md shadow-lg rotate-3 -mt-4"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[14px] font-medium text-white/90">Color Palette</div>
+              <div class="text-[11px] text-white/40">HEX, RGB, CMYK</div>
+            </div>
+            <button class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            </button>
+          </div>
+        </div>
+        
+        <div class="asset-card glass rounded-[1.25rem] p-4 group cursor-pointer hover:bg-white/[0.06] transition-colors relative overflow-hidden">
+          <div class="aspect-square bg-white/5 rounded-xl mb-4 flex items-center justify-center p-8 group-hover:bg-white/10 transition">
+            <svg class="w-full h-full opacity-60 group-hover:opacity-100 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          </div>
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[14px] font-medium text-white/90">Audio Tracks</div>
+              <div class="text-[11px] text-white/40">3 Royalty-Free Tracks</div>
+            </div>
+            <button class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Section: B-Rolls & Clips -->
+    <div>
+      <div class="flex items-center justify-between mb-6">
+        <h3 class="text-xl font-medium tracking-tight">B-Roll & Video Clips</h3>
+        <span class="text-[12px] text-white/40 bg-white/5 px-3 py-1.5 rounded-full border border-white/10">Required usage: Minimum 5 seconds</span>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Video Card -->
+        <div class="asset-card glass rounded-[1.25rem] overflow-hidden group">
+          <div class="aspect-video bg-black relative border-b border-white/10 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0514]/80 to-transparent z-10"></div>
+            <!-- Mock Thumbnail using pattern -->
+            <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 10px 10px;"></div>
+            <div class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center z-20 group-hover:scale-110 transition-transform cursor-pointer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <div class="absolute bottom-3 right-3 z-20 text-[10px] font-medium bg-black/60 backdrop-blur-md px-2 py-1 rounded text-white">0:15</div>
+          </div>
+          <div class="p-5 flex items-center justify-between">
+            <div>
+              <div class="text-[14px] font-medium text-white/95 mb-1">Product Close-up 01</div>
+              <div class="text-[11px] text-white/40">1080p, 60fps, MP4</div>
+            </div>
+            <button class="text-purple-400 hover:text-purple-300 text-[12px] font-medium transition flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Download
+            </button>
+          </div>
+        </div>
+
+        <div class="asset-card glass rounded-[1.25rem] overflow-hidden group">
+          <div class="aspect-video bg-black relative border-b border-white/10 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0514]/80 to-transparent z-10"></div>
+            <div class="absolute inset-0 opacity-20 bg-gradient-to-br from-purple-500/20 to-transparent"></div>
+            <div class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center z-20 group-hover:scale-110 transition-transform cursor-pointer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <div class="absolute bottom-3 right-3 z-20 text-[10px] font-medium bg-black/60 backdrop-blur-md px-2 py-1 rounded text-white">0:08</div>
+          </div>
+          <div class="p-5 flex items-center justify-between">
+            <div>
+              <div class="text-[14px] font-medium text-white/95 mb-1">Lifestyle Shot — Wide</div>
+              <div class="text-[11px] text-white/40">4K, 24fps, ProRes</div>
+            </div>
+            <button class="text-purple-400 hover:text-purple-300 text-[12px] font-medium transition flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Download
+            </button>
+          </div>
+        </div>
+
+        <div class="asset-card glass rounded-[1.25rem] overflow-hidden group">
+          <div class="aspect-video bg-black relative border-b border-white/10 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0514]/80 to-transparent z-10"></div>
+            <div class="absolute inset-0 opacity-20 bg-gradient-to-bl from-blue-500/20 to-transparent"></div>
+            <div class="w-12 h-12 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center z-20 group-hover:scale-110 transition-transform cursor-pointer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="white"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+            <div class="absolute bottom-3 right-3 z-20 text-[10px] font-medium bg-black/60 backdrop-blur-md px-2 py-1 rounded text-white">0:22</div>
+          </div>
+          <div class="p-5 flex items-center justify-between">
+            <div>
+              <div class="text-[14px] font-medium text-white/95 mb-1">Logo Animation Outro</div>
+              <div class="text-[11px] text-white/40">1080p, MP4 (Alpha)</div>
+            </div>
+            <button class="text-purple-400 hover:text-purple-300 text-[12px] font-medium transition flex items-center gap-1.5">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg> Download
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Extract campaign name from local storage or URL if available
+    document.addEventListener('DOMContentLoaded', () => {
+      const activeCampaign = localStorage.getItem('activeJoinedCampaign') || 'Exclusive Brand Campaign';
+      document.getElementById('header-campaign-name').textContent = activeCampaign;
+    });
+  </script>
+</body>
+</html>

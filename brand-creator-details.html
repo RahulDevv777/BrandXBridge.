@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Aarav Sharma — Creator Analytics</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Outfit']}}}}</script>
+<style>
+:root{color-scheme:dark} html,body{background:#06030C;font-family:'Outfit',sans-serif;color:rgba(255,255,255,.92)}
+.glass{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);backdrop-filter:blur(20px)}
+.glass-strong{background:rgba(10,5,20,.6);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(30px)}
+.text-bxb-glow{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.6) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 20px rgba(255,255,255,.2)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;opacity:0}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-20 glass-strong px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <a href="brand-creators.html" class="text-[13px] text-white/50 hover:text-white/90 transition px-3 py-1.5 rounded-full hover:bg-white/5">← Back</a>
+      <div class="flex items-center gap-3">
+        <img src="https://ui-avatars.com/api/?name=Aarav+S&background=random&color=fff" class="w-8 h-8 rounded-full mix-blend-luminosity">
+        <div><h1 class="text-lg font-medium tracking-tight leading-none">Aarav Sharma</h1><p class="text-[11px] text-white/40 mt-0.5">Tech & Gadgets</p></div>
+      </div>
+    </div>
+    <div class="flex gap-2">
+      <button class="bg-white/10 text-white px-4 py-2 rounded-full text-[13px] hover:bg-white/20 transition">Export</button>
+      <button class="bg-white text-[#0A0514] px-4 py-2 rounded-full text-[13px] font-medium hover:bg-white/90 transition">Message</button>
+    </div>
+  </header>
+  
+  <main class="p-6 sm:p-8 space-y-6 max-w-7xl mx-auto w-full">
+    <!-- Top Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="glass p-6 rounded-2xl fade-in" style="animation-delay: 0s">
+        <div class="text-[12px] text-white/40 uppercase tracking-widest mb-2">Total Collabs</div>
+        <div class="text-3xl font-light text-bxb-glow flex items-end gap-1"><span class="ov-counter" data-target="12">0</span></div>
+      </div>
+      <div class="glass p-6 rounded-2xl fade-in" style="animation-delay: 0.1s">
+        <div class="text-[12px] text-white/40 uppercase tracking-widest mb-2">Total Views</div>
+        <div class="text-3xl font-light text-bxb-glow flex items-end gap-1"><span class="ov-counter" data-target="1.2">0</span>M</div>
+      </div>
+      <div class="glass p-6 rounded-2xl fade-in" style="animation-delay: 0.2s">
+        <div class="text-[12px] text-white/40 uppercase tracking-widest mb-2">Avg. ER</div>
+        <div class="text-3xl font-light text-bxb-glow flex items-end gap-1"><span class="ov-counter" data-target="6.2">0</span>% <span class="text-green-400 text-[14px] mb-1 font-medium">+1.2%</span></div>
+      </div>
+      <div class="glass p-6 rounded-2xl fade-in" style="animation-delay: 0.3s">
+        <div class="text-[12px] text-white/40 uppercase tracking-widest mb-2">Audience</div>
+        <div class="text-xl font-light text-bxb-glow mt-2">18-24 (68%)<br/><span class="text-[14px] text-white/40">Male Dominant</span></div>
+      </div>
+    </div>
+
+    <div class="glass rounded-2xl p-6 fade-in" style="animation-delay: 0.4s">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-sm font-medium text-white/90">Past Campaigns with BrandXBridge</h2>
+      </div>
+      <table class="w-full text-left border-collapse min-w-[700px] overflow-hidden rounded-xl">
+        <thead>
+          <tr class="border-b border-white/[0.06] bg-white/[0.02] text-[11px] uppercase tracking-[0.1em] text-white/30">
+            <th class="p-4 font-normal">Campaign Name</th>
+            <th class="p-4 font-normal">Platform</th>
+            <th class="p-4 font-normal">Views</th>
+            <th class="p-4 font-normal">Engagements</th>
+            <th class="p-4 font-normal text-right">Status</th>
+          </tr>
+        </thead>
+        <tbody class="text-[13px] text-white/70">
+          <tr class="border-b border-white/[0.04] hover:bg-white/[0.02] transition">
+            <td class="p-4"><div class="text-white/90 font-medium">Nike Summer Drop</div></td>
+            <td class="p-4">Instagram Reels</td>
+            <td class="p-4 text-white/90 font-medium">450K</td>
+            <td class="p-4">32K</td>
+            <td class="p-4 text-right"><span class="px-2 py-1 rounded bg-green-400/10 text-green-400/80 text-[10px] uppercase">Active</span></td>
+          </tr>
+          <tr class="border-b border-white/[0.04] hover:bg-white/[0.02] transition">
+            <td class="p-4"><div class="text-white/90 font-medium">Air Max Day Push</div></td>
+            <td class="p-4">YouTube Shorts</td>
+            <td class="p-4 text-white/90 font-medium">210K</td>
+            <td class="p-4">15K</td>
+            <td class="p-4 text-right"><span class="px-2 py-1 rounded bg-white/10 text-white/60 text-[10px] uppercase">Completed</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <script>
+    // Counter Animation
+    const animateCounters = () => {
+      document.querySelectorAll('.ov-counter').forEach(el => {
+        const target = parseFloat(el.getAttribute('data-target'));
+        const duration = 2000;
+        const start = performance.now();
+        const isDecimal = target % 1 !== 0;
+
+        const update = (currentTime) => {
+          const elapsed = currentTime - start;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease out expo
+          const easeOut = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+          const current = easeOut * target;
+          
+          el.innerText = isDecimal ? current.toFixed(1) : Math.floor(current);
+          if (progress < 1) requestAnimationFrame(update);
+        };
+        requestAnimationFrame(update);
+      });
+    };
+
+    window.addEventListener('load', () => {
+      animateCounters();
+    });
+  </script>
+</body>
+</html>

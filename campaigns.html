@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0A0514"/>
+<title>Campaigns — BrandXBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Outfit','ui-sans-serif','system-ui']},colors:{bxb:{ink:'#0A0514',inkDeep:'#06030C',violet:'#6D28D9',glow:'#8B5CF6'}}}}}</script>
+<style>
+:root{color-scheme:dark}html,body{background:#06030C}
+body{font-family:'Outfit',ui-sans-serif,system-ui,sans-serif;color:rgba(255,255,255,.92);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(168,85,247,.4);color:#fff}
+.glass{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(20px) saturate(140%)}
+.glass-strong{background:rgba(10,5,20,.6);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(30px) saturate(160%)}
+.sidebar-link{display:flex;align-items:center;gap:.75rem;padding:.625rem 1rem;border-radius:.75rem;font-size:.875rem;color:rgba(255,255,255,.55);transition:all .3s}
+.sidebar-link:hover,.sidebar-link.active{background:rgba(255,255,255,.06);color:rgba(255,255,255,.95)}
+.sidebar-link.active{border:1px solid rgba(255,255,255,.08)}
+.card-anim{animation:fadeUp .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card-anim:nth-child(2){animation-delay:.06s}.card-anim:nth-child(3){animation-delay:.12s}.card-anim:nth-child(4){animation-delay:.18s}.card-anim:nth-child(5){animation-delay:.24s}.card-anim:nth-child(6){animation-delay:.3s}
+.tab-active{background:rgba(255,255,255,.08);color:rgba(255,255,255,.9)}
+</style>
+</head>
+<body class="min-h-screen flex">
+
+<!-- Sidebar -->
+<aside class="hidden lg:flex flex-col w-[260px] min-h-screen border-r border-white/[0.06] bg-[#06030C] p-5 fixed top-0 left-0 z-30">
+  <div class="mb-10 px-2">
+    <a href="index.html" class="flex items-baseline gap-1">
+      <span class="text-lg font-medium tracking-tight text-white/95">BrandXBridge</span>
+      <span class="text-white/35 text-[10px]">®</span>
+    </a>
+    <div class="text-[14px] text-white/40 mt-0.5 tracking-wide">Creators</div>
+  </div>
+  <nav class="flex-1 space-y-1">
+    <a href="creator-dashboard.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</a>
+    <a href="campaigns.html" class="sidebar-link active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>Campaigns</a>
+    <a href="earnings.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1"/></svg>Earnings</a>
+    <a href="analytics-page.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>Analytics</a>
+    <a href="settings.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings</a>
+  </nav>
+  <div class="mt-auto pt-6 border-t border-white/[0.06]"><div class="flex items-center gap-3 px-2"><div class="w-9 h-9 rounded-full bg-white/10 grid place-items-center text-sm font-medium text-white/80">R</div><div><div class="text-sm font-medium text-white/90">Rahul Dev</div><div class="text-[11px] text-white/40">Creator · Bronze</div></div></div></div>
+</aside>
+
+<!-- Main Content -->
+<main class="flex-1 lg:ml-[260px] min-h-screen">
+  <header class="sticky top-0 z-20 glass-strong px-6 py-4 flex items-center justify-between">
+    <div><h1 class="text-xl font-medium tracking-tight">Campaigns</h1><p class="text-[12px] text-white/40 mt-0.5">Browse, join, and track your campaigns</p></div>
+    <a href="creator-dashboard.html" class="text-[13px] text-white/50 hover:text-white/90 transition px-3 py-1.5 rounded-full hover:bg-white/5">← Dashboard</a>
+  </header>
+
+  <div class="p-6 sm:p-8 space-y-8">
+    <!-- Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-6 border-b border-white/[0.06] mb-8">
+      <button class="filter-btn px-5 py-2 rounded-full bg-white/10 text-white text-[13px] font-medium transition" onclick="showTab('available', this)">Available</button>
+      <button class="filter-btn px-5 py-2 rounded-full border border-white/10 text-white/50 hover:text-white hover:bg-white/5 transition text-[13px] font-medium" onclick="showTab('active', this)">My Active</button>
+      <button class="filter-btn px-5 py-2 rounded-full border border-white/10 text-white/50 hover:text-white hover:bg-white/5 transition text-[13px] font-medium" onclick="showTab('completed', this)">Completed</button>
+    </div>
+
+    <!-- Available Campaigns Grid -->
+    <div id="panel-available" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">
+      <div class="card-anim glass rounded-[1.25rem] p-6 flex flex-col hover:bg-white/[0.06] hover:border-white/[0.12] transition-colors duration-300 group">
+        <div class="flex justify-between items-start mb-4">
+          <span class="flex items-center gap-1.5 text-[10px] px-2.5 py-1 rounded-full bg-green-500/10 text-green-400/90 border border-green-500/20 font-medium uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Open
+          </span>
+          <span class="text-[11px] text-white/40 font-medium bg-white/5 px-2.5 py-1 rounded-full border border-white/5">5 days left</span>
+        </div>
+        <div class="text-[17px] font-medium text-white/95 mb-2 group-hover:text-white transition-colors">Zomato — Food Vlog</div>
+        <p class="text-[13px] leading-relaxed text-white/40 mb-6 flex-1">Create a short-form food review featuring Zomato delivery. Show unboxing and first bite reaction.</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-[12px] text-white/50 mb-6 bg-white/[0.02] p-3 rounded-xl border border-white/[0.04]">
+          <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span class="text-white/80 font-medium">₹1.50</span>/view</div>
+          <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg> Instagram, YouTube</div>
+        </div>
+        <button class="w-full mt-auto flex justify-center items-center gap-2 text-[13px] rounded-xl bg-white text-[#0A0514] font-semibold py-3 hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_14px_rgba(255,255,255,0.1)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.15)]" onclick="this.innerHTML='<svg width=\'16\' height=\'16\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.5\'><polyline points=\'20 6 9 17 4 12\'/></svg> Joined';this.disabled=true;this.classList.add('opacity-60','pointer-events-none')">
+          <span>Join Campaign</span>
+        </button>
+      </div>
+
+      <div class="card-anim glass rounded-[1.25rem] p-6 flex flex-col hover:bg-white/[0.06] hover:border-white/[0.12] transition-colors duration-300 group">
+        <div class="flex justify-between items-start mb-4">
+          <span class="flex items-center gap-1.5 text-[10px] px-2.5 py-1 rounded-full bg-green-500/10 text-green-400/90 border border-green-500/20 font-medium uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Open
+          </span>
+          <span class="text-[11px] text-white/40 font-medium bg-white/5 px-2.5 py-1 rounded-full border border-white/5">12 days left</span>
+        </div>
+        <div class="text-[17px] font-medium text-white/95 mb-2 group-hover:text-white transition-colors">PhonePe — UPI Push</div>
+        <p class="text-[13px] leading-relaxed text-white/40 mb-6 flex-1">Promote UPI payments with a creative skit or tutorial showing ease of transaction.</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-[12px] text-white/50 mb-6 bg-white/[0.02] p-3 rounded-xl border border-white/[0.04]">
+          <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span class="text-white/80 font-medium">₹0.90</span>/view</div>
+          <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> All platforms</div>
+        </div>
+        <button class="w-full mt-auto flex justify-center items-center gap-2 text-[13px] rounded-xl bg-white text-[#0A0514] font-semibold py-3 hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_14px_rgba(255,255,255,0.1)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.15)]" onclick="this.innerHTML='<svg width=\'16\' height=\'16\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.5\'><polyline points=\'20 6 9 17 4 12\'/></svg> Joined';this.disabled=true;this.classList.add('opacity-60','pointer-events-none')">
+          <span>Join Campaign</span>
+        </button>
+      </div>
+
+      <div class="card-anim glass rounded-[1.25rem] p-6 flex flex-col hover:bg-white/[0.06] hover:border-white/[0.12] transition-colors duration-300 group">
+        <div class="flex justify-between items-start mb-4">
+          <span class="flex items-center gap-1.5 text-[10px] px-2.5 py-1 rounded-full bg-green-500/10 text-green-400/90 border border-green-500/20 font-medium uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Open
+          </span>
+          <span class="text-[11px] text-white/40 font-medium bg-white/5 px-2.5 py-1 rounded-full border border-white/5">3 days left</span>
+        </div>
+        <div class="text-[17px] font-medium text-white/95 mb-2 group-hover:text-white transition-colors">Lenskart — Try On</div>
+        <p class="text-[13px] leading-relaxed text-white/40 mb-6 flex-1">Show a virtual or real try-on of Lenskart frames. Style comparison reel preferred.</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-[12px] text-white/50 mb-6 bg-white/[0.02] p-3 rounded-xl border border-white/[0.04]">
+          <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span class="text-white/80 font-medium">₹2.00</span>/view</div>
+          <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg> Instagram Reels</div>
+        </div>
+        <button class="w-full mt-auto flex justify-center items-center gap-2 text-[13px] rounded-xl bg-white text-[#0A0514] font-semibold py-3 hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_14px_rgba(255,255,255,0.1)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.15)]" onclick="this.innerHTML='<svg width=\'16\' height=\'16\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.5\'><polyline points=\'20 6 9 17 4 12\'/></svg> Joined';this.disabled=true;this.classList.add('opacity-60','pointer-events-none')">
+          <span>Join Campaign</span>
+        </button>
+      </div>
+
+      <div class="card-anim glass rounded-[1.25rem] p-6 flex flex-col hover:bg-white/[0.06] hover:border-white/[0.12] transition-colors duration-300 group">
+        <div class="flex justify-between items-start mb-4">
+          <span class="flex items-center gap-1.5 text-[10px] px-2.5 py-1 rounded-full bg-green-500/10 text-green-400/90 border border-green-500/20 font-medium uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Open
+          </span>
+          <span class="text-[11px] text-white/40 font-medium bg-white/5 px-2.5 py-1 rounded-full border border-white/5">8 days left</span>
+        </div>
+        <div class="text-[17px] font-medium text-white/95 mb-2 group-hover:text-white transition-colors">Myntra — OOTD Summer</div>
+        <p class="text-[13px] leading-relaxed text-white/40 mb-6 flex-1">Post an Outfit of the Day reel featuring Myntra's summer collection. Tag and link required.</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-[12px] text-white/50 mb-6 bg-white/[0.02] p-3 rounded-xl border border-white/[0.04]">
+          <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span class="text-white/80 font-medium">₹1.10</span>/view</div>
+          <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 2.1l4 4-4 4"/><path d="M3 12.2v-2a4 4 0 0 1 4-4h12.8M7 21.9l-4-4 4-4"/><path d="M21 11.8v2a4 4 0 0 1-4 4H4.2"/></svg> Insta, TikTok</div>
+        </div>
+        <button class="w-full mt-auto flex justify-center items-center gap-2 text-[13px] rounded-xl bg-white text-[#0A0514] font-semibold py-3 hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_14px_rgba(255,255,255,0.1)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.15)]" onclick="openJoinModal(this, 'Myntra — OOTD Summer')">
+          <span>Join Campaign</span>
+        </button>
+      </div>
+
+      <div class="card-anim glass rounded-[1.25rem] p-6 flex flex-col hover:bg-white/[0.06] hover:border-white/[0.12] transition-colors duration-300 group">
+        <div class="flex justify-between items-start mb-4">
+          <span class="flex items-center gap-1.5 text-[10px] px-2.5 py-1 rounded-full bg-green-500/10 text-green-400/90 border border-green-500/20 font-medium uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Open
+          </span>
+          <span class="text-[11px] text-white/40 font-medium bg-white/5 px-2.5 py-1 rounded-full border border-white/5">15 days left</span>
+        </div>
+        <div class="text-[17px] font-medium text-white/95 mb-2 group-hover:text-white transition-colors">Swiggy Instamart</div>
+        <p class="text-[13px] leading-relaxed text-white/40 mb-6 flex-1">Show a 10-minute delivery experience. Film order placement to doorbell ring.</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-[12px] text-white/50 mb-6 bg-white/[0.02] p-3 rounded-xl border border-white/[0.04]">
+          <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span class="text-white/80 font-medium">₹0.70</span>/view</div>
+          <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg> YouTube Shorts</div>
+        </div>
+        <button class="w-full mt-auto flex justify-center items-center gap-2 text-[13px] rounded-xl bg-white text-[#0A0514] font-semibold py-3 hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_14px_rgba(255,255,255,0.1)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.15)]" onclick="openJoinModal(this, 'Swiggy Instamart')">
+          <span>Join Campaign</span>
+        </button>
+      </div>
+
+      <div class="card-anim glass rounded-[1.25rem] p-6 flex flex-col hover:bg-white/[0.06] hover:border-white/[0.12] transition-colors duration-300 group">
+        <div class="flex justify-between items-start mb-4">
+          <span class="flex items-center gap-1.5 text-[10px] px-2.5 py-1 rounded-full bg-green-500/10 text-green-400/90 border border-green-500/20 font-medium uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Open
+          </span>
+          <span class="text-[11px] text-white/40 font-medium bg-white/5 px-2.5 py-1 rounded-full border border-white/5">20 days left</span>
+        </div>
+        <div class="text-[17px] font-medium text-white/95 mb-2 group-hover:text-white transition-colors">Cred — Rewards Flex</div>
+        <p class="text-[13px] leading-relaxed text-white/40 mb-6 flex-1">Create a creative reel showcasing Cred rewards. Humour-based content preferred.</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-[12px] text-white/50 mb-6 bg-white/[0.02] p-3 rounded-xl border border-white/[0.04]">
+          <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span class="text-white/80 font-medium">₹1.80</span>/view</div>
+          <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> All platforms</div>
+        </div>
+        <button class="w-full mt-auto flex justify-center items-center gap-2 text-[13px] rounded-xl bg-white text-[#0A0514] font-semibold py-3 hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_14px_rgba(255,255,255,0.1)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.15)]" onclick="openJoinModal(this, 'Cred — Rewards Flex')">
+          <span>Join Campaign</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Active Campaigns Panel (hidden by default) -->
+    <div id="panel-active" class="hidden space-y-4">
+      <div class="glass rounded-[1.25rem] p-6 hover:bg-white/[0.06] hover:border-white/[0.12] transition-colors duration-300">
+        <div class="flex justify-between items-start mb-4">
+          <div class="text-[17px] font-medium text-white/95">Nike Summer Drop</div>
+          <span class="flex items-center gap-1.5 text-[10px] px-2.5 py-1 rounded-full bg-green-500/10 text-green-400/90 border border-green-500/20 font-medium uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Live
+          </span>
+        </div>
+        <p class="text-[13px] leading-relaxed text-white/40 mb-6">Your Reel is live and earning. Views are tracked in real-time.</p>
+        <div class="flex gap-6 text-[13px] text-white/50 mb-4 font-medium">
+          <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span class="text-white/80">₹1.20</span>/view</span>
+          <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> <span class="text-white/80">12,400</span> views</span>
+          <span class="flex items-center gap-1.5 text-green-400/80"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg> ₹14,880 earned</span>
+        </div>
+        <div class="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+          <div class="h-full rounded-full bg-white/80" style="width:62%"></div>
+        </div>
+        <div class="text-[11px] text-white/30 mt-2">62% of 20,000 view target</div>
+      </div>
+
+      <div class="glass rounded-[1.25rem] p-6 hover:bg-white/[0.06] hover:border-white/[0.12] transition-colors duration-300">
+        <div class="flex justify-between items-start mb-4">
+          <div class="text-[17px] font-medium text-white/95">boAt Earbuds Launch</div>
+          <span class="flex items-center gap-1.5 text-[10px] px-2.5 py-1 rounded-full bg-green-500/10 text-green-400/90 border border-green-500/20 font-medium uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Live
+          </span>
+        </div>
+        <p class="text-[13px] leading-relaxed text-white/40 mb-6">Performing above average. Bonus tier unlocked at 30K views.</p>
+        <div class="flex gap-6 text-[13px] text-white/50 mb-4 font-medium">
+          <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span class="text-white/80">₹0.80</span>/view</span>
+          <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> <span class="text-white/80">28,100</span> views</span>
+          <span class="flex items-center gap-1.5 text-green-400/80"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg> ₹22,480 earned</span>
+        </div>
+        <div class="h-1.5 rounded-full bg-white/[0.06] overflow-hidden">
+          <div class="h-full rounded-full bg-white/80" style="width:84%"></div>
+        </div>
+        <div class="text-[11px] text-white/30 mt-2">84% of 33,500 view target</div>
+      </div>
+
+      <div class="glass rounded-[1.25rem] p-6 hover:bg-white/[0.06] hover:border-white/[0.12] transition-colors duration-300">
+        <div class="flex justify-between items-start mb-4">
+          <div class="text-[17px] font-medium text-white/95">Mamaearth Face Wash</div>
+          <span class="flex items-center gap-1.5 text-[10px] px-2.5 py-1 rounded-full bg-yellow-500/10 text-yellow-400/90 border border-yellow-500/20 font-medium uppercase tracking-wider">
+            <span class="w-1.5 h-1.5 rounded-full bg-yellow-400 animate-pulse"></span> Under Review
+          </span>
+        </div>
+        <p class="text-[13px] leading-relaxed text-white/40 mb-6">Your submission is being reviewed by the brand safety team. Usually takes 24-48 hours.</p>
+        <div class="flex gap-6 text-[13px] text-white/50 font-medium">
+          <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span class="text-white/80">₹0.50</span>/view</span>
+          <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Submitted 1 day ago</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Completed Campaigns Panel (hidden by default) -->
+    <div id="panel-completed" class="hidden space-y-4">
+      <div class="glass rounded-[1.25rem] p-6 hover:bg-white/[0.06] hover:border-white/[0.12] transition-colors duration-300 opacity-60 hover:opacity-100">
+        <div class="flex justify-between items-start mb-4">
+          <div class="text-[17px] font-medium text-white/95">Sugar Cosmetics — Lip Kit</div>
+          <span class="text-[10px] px-2.5 py-1 rounded-full bg-white/5 text-white/50 border border-white/10 font-medium uppercase tracking-wider">Completed</span>
+        </div>
+        <div class="flex gap-6 text-[13px] text-white/50 mb-3 font-medium">
+          <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span class="text-white/80">₹1.00</span>/view</span>
+          <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> <span class="text-white/80">45,200</span> views</span>
+          <span class="flex items-center gap-1.5 text-white/80"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg> ₹45,200 earned</span>
+          <span class="text-green-400/80 bg-green-400/10 px-2 py-0.5 rounded ml-auto text-[11px]">+2x bonus</span>
+        </div>
+        <div class="text-[11px] text-white/30">Ended 5 days ago</div>
+      </div>
+
+      <div class="glass rounded-[1.25rem] p-6 hover:bg-white/[0.06] hover:border-white/[0.12] transition-colors duration-300 opacity-60 hover:opacity-100">
+        <div class="flex justify-between items-start mb-4">
+          <div class="text-[17px] font-medium text-white/95">Flipkart Big Billion Days</div>
+          <span class="text-[10px] px-2.5 py-1 rounded-full bg-white/5 text-white/50 border border-white/10 font-medium uppercase tracking-wider">Completed</span>
+        </div>
+        <div class="flex gap-6 text-[13px] text-white/50 mb-3 font-medium">
+          <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span class="text-white/80">₹0.60</span>/view</span>
+          <span class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg> <span class="text-white/80">18,900</span> views</span>
+          <span class="flex items-center gap-1.5 text-white/80"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg> ₹11,340 earned</span>
+        </div>
+        <div class="text-[11px] text-white/30">Ended 2 weeks ago</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Join Campaign Terms Modal (Hidden by default) -->
+<div id="join-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 opacity-0 pointer-events-none transition-opacity duration-300 bg-black/60 backdrop-blur-md">
+  <div class="glass-strong w-full max-w-lg rounded-3xl overflow-hidden shadow-2xl transform scale-95 transition-transform duration-300" id="join-modal-content">
+    
+    <div class="p-6 border-b border-white/[0.08] flex justify-between items-center">
+      <h3 class="text-lg font-medium text-white/95" id="modal-campaign-title">Join Campaign</h3>
+      <button onclick="closeJoinModal()" class="text-white/40 hover:text-white transition bg-white/5 hover:bg-white/10 rounded-full p-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="p-6 max-h-[60vh] overflow-y-auto space-y-6 scrollbar-hide">
+      
+      <!-- Section 1 -->
+      <div>
+        <h4 class="text-[13px] font-medium text-white/80 uppercase tracking-widest mb-3 flex items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Requirements & Brief
+        </h4>
+        <ul class="space-y-2 text-[13px] text-white/50 leading-relaxed list-disc pl-4 marker:text-white/20">
+          <li>Must feature the brand product or logo clearly in the first 3 seconds.</li>
+          <li>Content must be original and not violate any copyright laws.</li>
+          <li>You must include the mandatory tracking link in your bio or description.</li>
+          <li>The required hashtags must be used in the caption.</li>
+        </ul>
+      </div>
+
+      <!-- Section 2 -->
+      <div>
+        <h4 class="text-[13px] font-medium text-white/80 uppercase tracking-widest mb-3 flex items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+          Verification Process
+        </h4>
+        <ul class="space-y-2 text-[13px] text-white/50 leading-relaxed list-disc pl-4 marker:text-white/20">
+          <li>Once submitted, your video enters the <strong>AI Brand Safety Scan</strong> to detect any non-compliant themes.</li>
+          <li>Views are tracked in real-time. Only verified, non-bot views count towards your payout.</li>
+          <li>Manual reviews are conducted if algorithmic flags are raised.</li>
+        </ul>
+      </div>
+
+      <!-- Section 3 -->
+      <div>
+        <h4 class="text-[13px] font-medium text-white/80 uppercase tracking-widest mb-3 flex items-center gap-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16c0 1.1.9 2 2 2h12a2 2 0 0 0 2-2V8l-6-6z"/><path d="M14 3v5h5M16 13H8M16 17H8M10 9H8"/></svg>
+          Terms & Conditions
+        </h4>
+        <p class="text-[13px] text-white/50 leading-relaxed">
+          By joining, you agree to grant BrandXBridge a limited license to track the performance metrics of the submitted URL. You agree that payouts are finalized based on the BrandXBridge analytics engine and that fraudulent engagement attempts will result in an immediate permanent ban.
+        </p>
+      </div>
+      
+    </div>
+
+    <div class="p-6 border-t border-white/[0.08] flex gap-3">
+      <button onclick="closeJoinModal()" class="flex-1 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-[13px] text-white transition font-medium">Cancel</button>
+      <button id="modal-accept-btn" class="flex-1 py-3 rounded-xl bg-white text-[#0A0514] font-medium hover:bg-white/90 text-[13px] transition flex items-center justify-center gap-2">
+        I Agree, Join Campaign
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* utility to hide scrollbar for the modal content */
+  .scrollbar-hide::-webkit-scrollbar { display: none; }
+  .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+
+<script>
+let activeJoinButton = null;
+let activeCampaignName = '';
+
+function showTab(tab, btn){
+  // Hide all panels
+  document.querySelectorAll('[id^="panel-"]').forEach(p => p.classList.add('hidden'));
+  // Show target panel
+  const targetPanel = document.getElementById('panel-' + tab);
+  targetPanel.classList.remove('hidden');
+  
+  // Re-trigger animations by removing and adding the panel classes
+  const cards = targetPanel.querySelectorAll('.card-anim, .glass');
+  cards.forEach(c => {
+    c.style.animation = 'none';
+    c.offsetHeight; /* trigger reflow */
+    c.style.animation = null; 
+  });
+
+  // Update button styles
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.remove('bg-white/10', 'text-white');
+    b.classList.add('border', 'border-white/10', 'text-white/50');
+  });
+  btn.classList.remove('border', 'border-white/10', 'text-white/50');
+  btn.classList.add('bg-white/10', 'text-white');
+}
+
+function openJoinModal(btnElement, campaignName) {
+  activeJoinButton = btnElement;
+  activeCampaignName = campaignName;
+  document.getElementById('modal-campaign-title').textContent = 'Join ' + campaignName;
+  
+  const modal = document.getElementById('join-modal');
+  const modalContent = document.getElementById('join-modal-content');
+  
+  // Reset accept button state
+  const acceptBtn = document.getElementById('modal-accept-btn');
+  acceptBtn.innerHTML = 'I Agree, Join Campaign';
+  acceptBtn.disabled = false;
+  
+  // Show modal
+  modal.classList.remove('opacity-0', 'pointer-events-none');
+  modalContent.classList.remove('scale-95');
+  modalContent.classList.add('scale-100');
+}
+
+function closeJoinModal() {
+  const modal = document.getElementById('join-modal');
+  const modalContent = document.getElementById('join-modal-content');
+  
+  // Hide modal
+  modal.classList.add('opacity-0', 'pointer-events-none');
+  modalContent.classList.remove('scale-100');
+  modalContent.classList.add('scale-95');
+}
+
+// Handle Accept Button
+document.getElementById('modal-accept-btn').addEventListener('click', function() {
+  const acceptBtn = this;
+  
+  // Loading state
+  acceptBtn.innerHTML = '<svg class="animate-spin h-4 w-4 mr-1 text-[#0A0514]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg> Processing...';
+  acceptBtn.disabled = true;
+  
+  // Simulate backend connection
+  setTimeout(() => {
+    // Store the campaign name dynamically so the next page knows what you joined
+    localStorage.setItem('activeJoinedCampaign', activeCampaignName);
+    
+    // Redirect to the Asset Page
+    window.location.href = 'campaign-assets.html';
+  }, 1200);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0A0514"/>
+<title>Brand Dashboard — BrandXBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Outfit','ui-sans-serif','system-ui']},colors:{bxb:{ink:'#0A0514',inkDeep:'#06030C',violet:'#6D28D9',glow:'#8B5CF6'}}}}}
+</script>
+<style>
+:root{color-scheme:dark}
+html,body{background:#06030C}
+body{font-family:'Outfit',ui-sans-serif,system-ui,sans-serif;color:rgba(255,255,255,.92);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(168,85,247,.4);color:#fff}
+.glass{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(20px) saturate(140%)}
+.glass-strong{background:rgba(10,5,20,.6);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(30px) saturate(160%)}
+.sidebar-link{display:flex;align-items:center;gap:.75rem;padding:.625rem 1rem;border-radius:.75rem;font-size:.875rem;color:rgba(255,255,255,.55);transition:all .3s}
+.sidebar-link:hover,.sidebar-link.active{background:rgba(255,255,255,.06);color:rgba(255,255,255,.95)}
+.sidebar-link.active{border:1px solid rgba(255,255,255,.08)}
+.stat-card{animation:fadeUp .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.stat-card:nth-child(2){animation-delay:.1s}.stat-card:nth-child(3){animation-delay:.2s}.stat-card:nth-child(4){animation-delay:.3s}
+.campaign-row{animation:fadeUp .7s cubic-bezier(.16,1,.3,1) both}
+.campaign-row:nth-child(2){animation-delay:.08s}.campaign-row:nth-child(3){animation-delay:.16s}.campaign-row:nth-child(4){animation-delay:.24s}
+.btn-primary{background:#fff;color:#0A0514;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+@keyframes pulse-dot{0%,100%{opacity:.4}50%{opacity:1}}
+.pulse-dot{animation:pulse-dot 2s ease-in-out infinite}
+</style>
+</head>
+<body class="min-h-screen flex">
+
+<!-- Sidebar -->
+<aside class="hidden lg:flex flex-col w-[260px] min-h-screen border-r border-white/[0.06] bg-[#06030C] p-5 fixed top-0 left-0 z-30">
+  <div class="mb-10 px-2">
+    <a href="index.html" class="flex items-baseline gap-1">
+      <span class="text-lg font-medium tracking-tight text-white/95">BrandXBridge</span>
+      <span class="text-white/35 text-[10px]">®</span>
+    </a>
+    <div class="text-[14px] text-white/40 mt-0.5 tracking-wide">Brands</div>
+  </div>
+
+  <nav class="flex-1 space-y-1">
+    <a href="brand-dashboard.html" class="sidebar-link active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</a>
+    <a href="brand-campaigns.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>Campaigns</a>
+    <a href="brand-creators.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Top Creators</a>
+    <a href="brand-analytics.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>Analytics</a>
+    <a href="brand-settings.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings</a>
+  </nav>
+
+  <div class="mt-auto pt-6 border-t border-white/[0.06]">
+    <div class="flex items-center gap-3 px-2">
+      <div class="w-9 h-9 rounded-full bg-white/10 grid place-items-center text-sm font-medium text-white/80">N</div>
+      <div>
+        <div class="text-sm font-medium text-white/90">Nike India</div>
+        <div class="text-[11px] text-white/40">Enterprise Brand</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main class="flex-1 lg:ml-[260px] min-h-screen">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-20 glass-strong px-6 py-4 flex items-center justify-between">
+    <div>
+      <h1 class="text-xl font-medium tracking-tight">Brand Dashboard</h1>
+      <p class="text-[12px] text-white/40 mt-0.5">Campaigns and ROI overview</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="text-[13px] text-white/50 hover:text-white/90 transition px-3 py-1.5 rounded-full hover:bg-white/5">← Back to site</a>
+      <div class="relative">
+        <button class="relative w-9 h-9 rounded-full bg-white/[0.04] border border-white/[0.08] grid place-items-center hover:bg-white/[0.08] transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-bxb-glow pulse-dot"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="p-6 sm:p-8 space-y-8">
+
+    <!-- Stats Row -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="stat-card glass rounded-2xl p-5">
+        <div class="text-[11px] uppercase tracking-[.18em] text-white/40 mb-3">Total Ad Spend</div>
+        <div class="ov-counter text-3xl font-light text-white" data-prefix="₹" data-target="425000">₹0</div>
+        <div class="text-[12px] text-white/30 mt-2">Across 3 active campaigns</div>
+      </div>
+      <div class="stat-card glass rounded-2xl p-5">
+        <div class="text-[11px] uppercase tracking-[.18em] text-white/40 mb-3">Total Impressions</div>
+        <div class="ov-counter text-3xl font-light text-white" data-target="24.5" data-suffix="M" data-decimal="true">0</div>
+        <div class="text-[12px] text-green-400/70 mt-2 flex items-center gap-1">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+          +12.4% vs last month
+        </div>
+      </div>
+      <div class="stat-card glass rounded-2xl p-5">
+        <div class="text-[11px] uppercase tracking-[.18em] text-white/40 mb-3">Active Creators</div>
+        <div class="ov-counter text-3xl font-light text-white" data-target="142">0</div>
+        <div class="text-[12px] text-green-400/70 mt-2 flex items-center gap-1">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+          Growing roster
+        </div>
+      </div>
+      <div class="stat-card glass rounded-2xl p-5">
+        <div class="text-[11px] uppercase tracking-[.18em] text-white/40 mb-3">Avg CPM</div>
+        <div class="ov-counter text-3xl font-light text-white" data-prefix="₹" data-target="17.3" data-decimal="true">₹0</div>
+        <div class="text-[12px] text-green-400/70 mt-2 flex items-center gap-1">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/></svg>
+          Decreased by 4.2%
+        </div>
+      </div>
+    </div>
+
+    <!-- Two-column layout: Impressions Chart + Top Creators -->
+    <div class="grid lg:grid-cols-5 gap-6">
+      
+      <!-- Chart -->
+      <div class="stat-card lg:col-span-3 glass rounded-2xl p-6 flex flex-col">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <div class="text-sm font-medium text-white/90">Campaign Impressions Over Time</div>
+            <div class="text-[11px] text-white/40 mt-1">Aggregated reach across all active networks</div>
+          </div>
+          <div class="flex gap-2" id="chart-filters">
+            <button class="filter-btn px-3 py-1 rounded-full text-white/40 hover:bg-white/[0.04] transition" data-range="7D">7D</button>
+            <button class="filter-btn px-3 py-1 rounded-full bg-white/[0.08] text-white/80 transition" data-range="30D">30D</button>
+            <button class="filter-btn px-3 py-1 rounded-full text-white/40 hover:bg-white/[0.04] transition" data-range="All">All</button>
+          </div>
+        </div>
+        <div class="relative h-[220px]">
+          <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none">
+            <line x1="0" y1="25%" x2="100%" y2="25%" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="0" y1="50%" x2="100%" y2="50%" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="0" y1="75%" x2="100%" y2="75%" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          </svg>
+          <svg id="brand-chart" class="absolute inset-0 w-full h-full" viewBox="0 0 700 220" preserveAspectRatio="none" fill="none">
+            <defs>
+              <linearGradient id="bFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.25)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </linearGradient>
+              <clipPath id="br-clip">
+                <rect id="br-clip-rect" x="0" y="0" width="0" height="220"/>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#br-clip)">
+              <path id="br-fill" d="M0,200 L116,180 L233,190 L350,150 L466,110 L583,80 L700,40 L700,220 L0,220 Z" fill="url(#bFill)" style="transition: d 0.6s cubic-bezier(0.16,1,0.3,1)"/>
+              <polyline id="br-line" points="0,200 116,180 233,190 350,150 466,110 583,80 700,40" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none" style="transition: points 0.6s cubic-bezier(0.16,1,0.3,1)"/>
+              <circle id="br-dot" cx="700" cy="40" r="4" fill="white" style="filter: drop-shadow(0 0 6px rgba(255,255,255,0.9)); transition: cy 0.6s cubic-bezier(0.16,1,0.3,1)"/>
+            </g>
+          </svg>
+          <div id="chart-y-labels" class="absolute left-0 top-0 h-full flex flex-col justify-between text-[10px] text-white/20 pointer-events-none transition-opacity duration-300">
+            <span>2.5M</span><span>1.5M</span><span>0.5M</span><span>0</span>
+          </div>
+        </div>
+        <div id="chart-x-labels" class="flex justify-between text-[10px] text-white/25 mt-3 transition-opacity duration-300">
+          <span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span>
+        </div>
+      </div>
+
+      <!-- Top Performing Creators -->
+      <div class="stat-card lg:col-span-2 glass rounded-2xl p-6 flex flex-col">
+        <div class="text-sm font-medium text-white/90 mb-5">Top Performing Creators</div>
+        <div class="flex-1 space-y-4">
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-white/10 overflow-hidden">
+                <img src="https://ui-avatars.com/api/?name=Aarav+S&background=random&color=fff" alt="Aarav" class="w-full h-full object-cover opacity-80 mix-blend-luminosity">
+              </div>
+              <div>
+                <div class="text-[13px] text-white/90 font-medium">Aarav Sharma</div>
+                <div class="text-[11px] text-white/40">1.2M Views · IG Reels</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-[13px] text-white/90">6.2%</div>
+              <div class="text-[10px] text-white/40">ER</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-white/10 overflow-hidden">
+                <img src="https://ui-avatars.com/api/?name=Priya+M&background=random&color=fff" alt="Priya" class="w-full h-full object-cover opacity-80 mix-blend-luminosity">
+              </div>
+              <div>
+                <div class="text-[13px] text-white/90 font-medium">Priya Menon</div>
+                <div class="text-[11px] text-white/40">850K Views · YT Shorts</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-[13px] text-white/90">5.8%</div>
+              <div class="text-[10px] text-white/40">ER</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between p-3 rounded-xl bg-white/[0.02] border border-white/[0.04]">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-white/10 overflow-hidden">
+                <img src="https://ui-avatars.com/api/?name=Karan+V&background=random&color=fff" alt="Karan" class="w-full h-full object-cover opacity-80 mix-blend-luminosity">
+              </div>
+              <div>
+                <div class="text-[13px] text-white/90 font-medium">Karan Verma</div>
+                <div class="text-[11px] text-white/40">620K Views · IG Reels</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <div class="text-[13px] text-white/90">7.1%</div>
+              <div class="text-[10px] text-green-400/70">ER ↑</div>
+            </div>
+          </div>
+        </div>
+        <a href="brand-creators.html" class="mt-4 block text-center w-full py-2.5 rounded-xl border border-white/10 text-[12px] text-white/60 hover:bg-white/[0.04] hover:text-white transition">View All 142 Creators</a>
+      </div>
+
+    </div>
+
+    <!-- Active Campaigns List -->
+    <div>
+      <div class="flex justify-between items-end mb-4">
+        <h2 class="text-sm font-medium text-white/90">Active Marketing Campaigns</h2>
+        <a href="brand-campaigns.html" class="text-[12px] text-white/50 hover:text-white/90 transition">Manage All →</a>
+      </div>
+      <div class="glass rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[700px]">
+            <thead>
+              <tr class="border-b border-white/[0.06] text-[11px] uppercase tracking-[0.1em] text-white/30">
+                <th class="p-4 font-normal">Campaign Name</th>
+                <th class="p-4 font-normal">Status</th>
+                <th class="p-4 font-normal">Budget Utilized</th>
+                <th class="p-4 font-normal">Creators Active</th>
+                <th class="p-4 font-normal">Total Reach</th>
+                <th class="p-4 font-normal text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody class="text-[13px] text-white/70">
+              <tr class="campaign-row border-b border-white/[0.04] hover:bg-white/[0.02] transition">
+                <td class="p-4">
+                  <div class="text-white/90 font-medium">Nike Summer Drop 2026</div>
+                  <div class="text-[11px] text-white/40 mt-0.5">IG Reels, YT Shorts</div>
+                </td>
+                <td class="p-4"><span class="px-2 py-1 rounded-full bg-green-400/10 text-green-400/80 text-[10px] uppercase tracking-wide">Active</span></td>
+                <td class="p-4">₹1.5L <span class="text-white/30 text-[11px]">/ ₹2.0L</span></td>
+                <td class="p-4">45 <span class="text-white/30 text-[11px]">/ 50</span></td>
+                <td class="p-4 text-white/90">8.4M Views</td>
+                <td class="p-4 text-right"><a href="brand-campaigns.html" class="inline-block px-3 py-1.5 rounded-lg border border-white/[0.08] text-[11px] hover:bg-white/10 transition">Analyze</a></td>
+              </tr>
+              <tr class="campaign-row border-b border-white/[0.04] hover:bg-white/[0.02] transition">
+                <td class="p-4">
+                  <div class="text-white/90 font-medium">Air Max Day Push</div>
+                  <div class="text-[11px] text-white/40 mt-0.5">TikTok, IG Reels</div>
+                </td>
+                <td class="p-4"><span class="px-2 py-1 rounded-full bg-green-400/10 text-green-400/80 text-[10px] uppercase tracking-wide">Active</span></td>
+                <td class="p-4">₹2.1L <span class="text-white/30 text-[11px]">/ ₹2.5L</span></td>
+                <td class="p-4">62 <span class="text-white/30 text-[11px]">/ 75</span></td>
+                <td class="p-4 text-white/90">12.1M Views</td>
+                <td class="p-4 text-right"><a href="brand-campaigns.html" class="inline-block px-3 py-1.5 rounded-lg border border-white/[0.08] text-[11px] hover:bg-white/10 transition">Analyze</a></td>
+              </tr>
+              <tr class="campaign-row hover:bg-white/[0.02] transition">
+                <td class="p-4">
+                  <div class="text-white/90 font-medium">Nike Run Club App Launch</div>
+                  <div class="text-[11px] text-white/40 mt-0.5">YT Dedicated, X</div>
+                </td>
+                <td class="p-4"><span class="px-2 py-1 rounded-full bg-yellow-400/10 text-yellow-400/80 text-[10px] uppercase tracking-wide">Reviewing</span></td>
+                <td class="p-4">₹65K <span class="text-white/30 text-[11px]">/ ₹1.5L</span></td>
+                <td class="p-4">35 <span class="text-white/30 text-[11px]">/ 40</span></td>
+                <td class="p-4 text-white/90">4.1M Views</td>
+                <td class="p-4 text-right"><a href="brand-campaigns.html" class="inline-block px-3 py-1.5 rounded-lg border border-white/[0.08] text-[11px] hover:bg-white/10 transition">Analyze</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+// Mock Database for Chart Filter
+const chartData = {
+  '7D': {
+    points: '0,200 116,190 233,180 350,140 466,160 583,120 700,90',
+    d: 'M0,200 L116,190 L233,180 L350,140 L466,160 L583,120 L700,90 L700,220 L0,220 Z',
+    dotY: '90',
+    yLabels: '<span>800K</span><span>500K</span><span>200K</span><span>0</span>',
+    xLabels: '<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>'
+  },
+  '30D': {
+    points: '0,200 116,180 233,190 350,150 466,110 583,80 700,40',
+    d: 'M0,200 L116,180 L233,190 L350,150 L466,110 L583,80 L700,40 L700,220 L0,220 Z',
+    dotY: '40',
+    yLabels: '<span>2.5M</span><span>1.5M</span><span>0.5M</span><span>0</span>',
+    xLabels: '<span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span>'
+  },
+  'All': {
+    points: '0,220 116,210 233,180 350,120 466,60 583,40 700,10',
+    d: 'M0,220 L116,210 L233,180 L350,120 L466,60 L583,40 L700,10 L700,220 L0,220 Z',
+    dotY: '10',
+    yLabels: '<span>12M</span><span>8M</span><span>4M</span><span>0</span>',
+    xLabels: '<span>Oct</span><span>Nov</span><span>Dec</span><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span>'
+  }
+};
+
+// Filter Backend Logic
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    // 1. Update button styles
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.remove('bg-white/[0.08]', 'text-white/80');
+      b.classList.add('text-white/40');
+    });
+    e.target.classList.remove('text-white/40');
+    e.target.classList.add('bg-white/[0.08]', 'text-white/80');
+
+    // 2. Fetch data based on selection
+    const range = e.target.dataset.range;
+    const data = chartData[range];
+
+    // 3. Update DOM Elements
+    const l = document.getElementById('br-line');
+    const f = document.getElementById('br-fill');
+    const d = document.getElementById('br-dot');
+    const clip = document.getElementById('br-clip-rect');
+    const yLbl = document.getElementById('chart-y-labels');
+    const xLbl = document.getElementById('chart-x-labels');
+
+    // Fade out text, update, fade in
+    yLbl.style.opacity = '0';
+    xLbl.style.opacity = '0';
+    
+    setTimeout(() => {
+      yLbl.innerHTML = data.yLabels;
+      xLbl.innerHTML = data.xLabels;
+      yLbl.style.opacity = '1';
+      xLbl.style.opacity = '1';
+      
+      // Update SVG coordinates
+      l.setAttribute('points', data.points);
+      f.setAttribute('d', data.d);
+      d.setAttribute('cy', data.dotY);
+      
+      // Re-trigger sweep animation
+      clip.setAttribute('width', '0'); // reset
+      let dur = 1200; // faster re-draw
+      let start = performance.now();
+      const animateChart = (now) => {
+        const p = Math.min((now - start) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        clip.setAttribute('width', (ease * 700).toString());
+        if(p < 1) requestAnimationFrame(animateChart);
+      };
+      requestAnimationFrame(animateChart);
+    }, 200);
+  });
+});
+
+
+// Initial Load Animation
+setTimeout(()=>{
+  // Counters
+  document.querySelectorAll('.ov-counter').forEach((el,idx)=>{
+    const target=parseFloat(el.dataset.target);
+    const prefix=el.dataset.prefix||'';
+    const suffix=el.dataset.suffix||'';
+    const isD=el.dataset.decimal==='true';
+    const dur=2000;
+    setTimeout(()=>{
+      const s=performance.now();
+      const tick=now=>{
+        const p=Math.min((now-s)/dur,1);
+        const e=1-Math.pow(1-p,3);
+        const v=e*target;
+        el.textContent=prefix+(isD?v.toFixed(1):Math.floor(v).toLocaleString('en-IN'))+suffix;
+        if(p<1)requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    },idx*120);
+  });
+
+  // Chart intersection observer & JS animation for smooth "left to right" sweep
+  const chartTarget = document.getElementById('brand-chart');
+  if(chartTarget) {
+    const ob = new IntersectionObserver((entries) => {
+      if(entries[0].isIntersecting) {
+        ob.disconnect();
+        const clip = document.getElementById('br-clip-rect');
+        const dur = 2400;
+        const start = performance.now();
+        const animateChart = (now) => {
+          const p = Math.min((now - start) / dur, 1);
+          const e = 1 - Math.pow(1 - p, 3); // cubic ease-out
+          if(clip) clip.setAttribute('width', (e * 700).toString());
+          if(p < 1) requestAnimationFrame(animateChart);
+        };
+        requestAnimationFrame(animateChart);
+      }
+    }, { threshold: 0.2 });
+    ob.observe(chartTarget);
+  }
+},300);
+</script>
+</body>
+</html>

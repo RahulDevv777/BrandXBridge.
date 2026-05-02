@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Analytics — Brand Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Outfit']}}}}</script>
+<style>
+:root{color-scheme:dark} html,body{background:#06030C;font-family:'Outfit',sans-serif;color:rgba(255,255,255,.92)}
+.glass-strong{background:rgba(10,5,20,.6);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(30px)}
+.sidebar-link{display:flex;align-items:center;gap:.75rem;padding:.625rem 1rem;border-radius:.75rem;font-size:.875rem;color:rgba(255,255,255,.55);transition:all .3s}
+.sidebar-link:hover,.sidebar-link.active{background:rgba(255,255,255,.06);color:rgba(255,255,255,.95)}
+.sidebar-link.active{border:1px solid rgba(255,255,255,.08)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;opacity:0}
+</style>
+</head>
+<body class="min-h-screen flex">
+<aside class="hidden lg:flex flex-col w-[260px] min-h-screen border-r border-white/[0.06] bg-[#06030C] p-5 fixed top-0 left-0">
+  <div class="mb-10 px-2"><a href="index.html" class="flex items-baseline gap-1"><span class="text-lg font-medium text-white/95">BrandXBridge</span><span class="text-white/35 text-[10px]">®</span></a><div class="text-[14px] text-white/40 mt-0.5 tracking-wide">Brands</div></div>
+  <nav class="flex-1 space-y-1">
+    <a href="brand-dashboard.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</a>
+    <a href="brand-campaigns.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>Campaigns</a>
+    <a href="brand-creators.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Top Creators</a>
+    <a href="brand-analytics.html" class="sidebar-link active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>Analytics</a>
+    <a href="brand-settings.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings</a>
+  </nav>
+</aside>
+<main class="flex-1 lg:ml-[260px] min-h-screen">
+  <header class="sticky top-0 z-20 glass-strong px-6 py-4 flex items-center justify-between">
+    <div><h1 class="text-xl font-medium tracking-tight">Analytics</h1><p class="text-[12px] text-white/40 mt-0.5">Deep dive into ROI and audience metrics</p></div>
+    <div class="flex items-center gap-4">
+      <a href="brand-dashboard.html" class="text-[13px] text-white/50 hover:text-white/90 transition px-3 py-1.5 rounded-full hover:bg-white/5">← Dashboard</a>
+      <button class="bg-white/10 text-white px-4 py-2 rounded-full text-[13px] hover:bg-white/20 transition">
+        Export PDF
+      </button>
+    </div>
+  </header>
+  
+  <div class="p-6 sm:p-8 space-y-6">
+    <div class="grid lg:grid-cols-2 gap-6">
+      
+      <!-- Platform Breakdown -->
+      <div class="glass rounded-2xl p-6 fade-in" style="animation-delay: 0s">
+        <h2 class="text-sm font-medium text-white/90 mb-6">Platform Performance (Reach)</h2>
+        <div class="space-y-5">
+          <div>
+            <div class="flex justify-between text-[13px] mb-2"><span class="text-white/80">Instagram Reels</span><span class="font-medium text-white flex gap-0.5"><span class="ov-counter" data-target="12.4">0</span>M</span></div>
+            <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-[#E1306C] w-0 rounded-full transition-all duration-[1.5s] ease-out progress-bar" data-width="55%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[13px] mb-2"><span class="text-white/80">YouTube Shorts</span><span class="font-medium text-white flex gap-0.5"><span class="ov-counter" data-target="8.2">0</span>M</span></div>
+            <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-[#FF0000] w-0 rounded-full transition-all duration-[1.5s] ease-out progress-bar" data-width="35%"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[13px] mb-2"><span class="text-white/80">TikTok / Others</span><span class="font-medium text-white flex gap-0.5"><span class="ov-counter" data-target="3.9">0</span>M</span></div>
+            <div class="w-full h-2 bg-white/5 rounded-full overflow-hidden"><div class="h-full bg-[#00f2fe] w-0 rounded-full transition-all duration-[1.5s] ease-out progress-bar" data-width="10%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Demographics -->
+      <div class="glass rounded-2xl p-6 fade-in" style="animation-delay: 0.1s">
+        <h2 class="text-sm font-medium text-white/90 mb-6">Audience Demographics</h2>
+        <div class="grid grid-cols-2 gap-8">
+          <div>
+            <div class="text-[11px] text-white/40 uppercase tracking-widest mb-3">Age Range</div>
+            <ul class="space-y-3 text-[13px]">
+              <li class="flex justify-between"><span class="text-white/60">13-17</span><span class="text-white/90 flex gap-0.5"><span class="ov-counter" data-target="12">0</span>%</span></li>
+              <li class="flex justify-between"><span class="text-white/90 font-medium">18-24</span><span class="text-green-400 font-medium flex gap-0.5"><span class="ov-counter" data-target="48">0</span>%</span></li>
+              <li class="flex justify-between"><span class="text-white/60">25-34</span><span class="text-white/90 flex gap-0.5"><span class="ov-counter" data-target="28">0</span>%</span></li>
+              <li class="flex justify-between"><span class="text-white/60">35+</span><span class="text-white/90 flex gap-0.5"><span class="ov-counter" data-target="12">0</span>%</span></li>
+            </ul>
+          </div>
+          <div>
+            <div class="text-[11px] text-white/40 uppercase tracking-widest mb-3">Gender</div>
+            <div class="relative w-32 h-32 mx-auto mt-4 rounded-full border-[12px] border-white/5 border-t-bxb-glow border-r-bxb-glow flex items-center justify-center transform -rotate-45" style="box-shadow: 0 0 20px rgba(255,255,255,0.05) inset;">
+              <div class="transform rotate-45 text-center">
+                <div class="text-xl font-medium text-white flex justify-center gap-0.5"><span class="ov-counter" data-target="65">0</span>%</div>
+                <div class="text-[10px] text-white/40 uppercase">Male</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Audience Map -->
+    <div class="glass rounded-2xl p-6 fade-in" style="animation-delay: 0.2s">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-sm font-medium text-white/90">Geographic Distribution</h2>
+        <div class="text-[12px] text-white/40">Top Markets</div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.04] transition hover:bg-white/[0.04]">
+          <div class="text-2xl mb-1">🇮🇳</div>
+          <div class="text-[14px] font-medium text-white/90">India</div>
+          <div class="text-[11px] text-white/40 mt-1 flex gap-0.5"><span class="ov-counter" data-target="68">0</span>% of Total</div>
+        </div>
+        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.04] transition hover:bg-white/[0.04]">
+          <div class="text-2xl mb-1">🇺🇸</div>
+          <div class="text-[14px] font-medium text-white/90">USA</div>
+          <div class="text-[11px] text-white/40 mt-1 flex gap-0.5"><span class="ov-counter" data-target="14">0</span>% of Total</div>
+        </div>
+        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.04] transition hover:bg-white/[0.04]">
+          <div class="text-2xl mb-1">🇦🇪</div>
+          <div class="text-[14px] font-medium text-white/90">UAE</div>
+          <div class="text-[11px] text-white/40 mt-1 flex gap-0.5"><span class="ov-counter" data-target="8">0</span>% of Total</div>
+        </div>
+        <div class="p-4 rounded-xl bg-white/[0.02] border border-white/[0.04] transition hover:bg-white/[0.04]">
+          <div class="text-2xl mb-1">🇬🇧</div>
+          <div class="text-[14px] font-medium text-white/90">UK</div>
+          <div class="text-[11px] text-white/40 mt-1 flex gap-0.5"><span class="ov-counter" data-target="5">0</span>% of Total</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AI Insights & Fraud Detection -->
+    <div class="fade-in mt-12" style="animation-delay: 0.3s">
+      <div class="flex items-center gap-2 mb-6">
+        <svg class="text-white/80" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+        <h2 class="text-lg font-medium text-white/90 tracking-tight">AI Insights & Protection</h2>
+      </div>
+      
+      <div class="grid lg:grid-cols-3 gap-6">
+        <!-- Fraud Prevention Stats -->
+        <div class="lg:col-span-2 grid grid-cols-2 gap-4">
+          <div class="glass rounded-xl p-5 border border-white/10">
+            <div class="text-[11px] text-white/40 uppercase tracking-widest mb-2">Fake Views Filtered</div>
+            <div class="text-2xl font-medium text-white flex items-end gap-1"><span class="ov-counter" data-target="248">0</span>K</div>
+            <div class="text-[11px] text-white/60 mt-2">Saved ₹1.2L in ad spend</div>
+          </div>
+          <div class="glass rounded-xl p-5 border border-white/10">
+            <div class="text-[11px] text-white/40 uppercase tracking-widest mb-2">Creators Flagged</div>
+            <div class="text-2xl font-medium text-white flex items-end gap-1"><span class="ov-counter" data-target="14">0</span></div>
+            <div class="text-[11px] text-white/60 mt-2">Bot engagement detected</div>
+          </div>
+          <div class="glass rounded-xl p-5 border border-white/10">
+            <div class="text-[11px] text-white/40 uppercase tracking-widest mb-2">Brand Safety Score</div>
+            <div class="text-2xl font-medium text-white flex items-end gap-1"><span class="ov-counter" data-target="98">0</span>%</div>
+            <div class="text-[11px] text-white/60 mt-2">Profanity & competitor mentions filtered</div>
+          </div>
+          <div class="glass rounded-xl p-5 border border-white/10">
+            <div class="text-[11px] text-white/40 uppercase tracking-widest mb-2">Sentiment Analysis</div>
+            <div class="text-2xl font-medium text-white flex items-end gap-1"><span class="ov-counter" data-target="86">0</span>%</div>
+            <div class="text-[11px] text-white/60 mt-2">Positive comment sentiment</div>
+          </div>
+        </div>
+
+        <!-- AI Predictive Engine -->
+        <div class="glass rounded-xl p-6 border border-white/10 flex flex-col justify-between">
+          <div>
+            <div class="text-[11px] text-white/50 uppercase tracking-widest mb-4">AI Predictive Forecast</div>
+            <p class="text-[13px] text-white/70 leading-relaxed mb-4">Based on current trajectory, the AI engine predicts a <span class="text-white font-medium">14% surge</span> in conversions next week. It recommends increasing budget allocation for <span class="text-white font-medium">YouTube Shorts</span> by 20%.</p>
+          </div>
+          <button class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-white text-[13px] transition font-medium border border-white/10">Apply Recommendations</button>
+        </div>
+      </div>
+
+      <!-- AI Real vs Fake Views Graph -->
+      <div class="glass rounded-xl p-6 border border-white/10 mt-6 fade-in" style="animation-delay: 0.4s">
+        <div class="flex justify-between items-center mb-6">
+          <h3 class="text-sm font-medium text-white/90">Real vs Fake Views (Last 14 Days)</h3>
+          <div class="flex gap-4 text-[11px] text-white/60">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-0.5 rounded-full bg-white/90"></span> Real Views</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-0.5 rounded-full bg-red-500"></span> Fake Views</div>
+          </div>
+        </div>
+        
+        <div class="relative h-48 w-full" id="ai-views-line-chart">
+          <!-- JS SVG Line Graph injected here -->
+        </div>
+
+        <div class="flex justify-between text-[11px] text-white/40 mt-4 px-2">
+          <span>Day 1</span><span>Day 7</span><span>Day 14</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<style>
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+.draw-anim {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: drawLine 2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+</style>
+
+<script>
+  // Counter Animation
+  const animateCounters = () => {
+    document.querySelectorAll('.ov-counter').forEach(el => {
+      const target = parseFloat(el.getAttribute('data-target'));
+      const duration = 2000;
+      const start = performance.now();
+      const isDecimal = target % 1 !== 0;
+
+      const update = (currentTime) => {
+        const elapsed = currentTime - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+        const current = easeOut * target;
+        
+        el.innerText = isDecimal ? current.toFixed(1) : Math.floor(current);
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    });
+  };
+
+  // AI SVG Line Chart Animation
+  const renderAILineChart = () => {
+    const container = document.getElementById('ai-views-line-chart');
+    if(!container) return;
+    
+    const data = [
+      { real: 120, fake: 15 },
+      { real: 150, fake: 25 },
+      { real: 180, fake: 20 },
+      { real: 210, fake: 40 },
+      { real: 260, fake: 30 },
+      { real: 230, fake: 160 }, // fake traffic spike
+      { real: 290, fake: 45 },
+      { real: 320, fake: 25 },
+      { real: 380, fake: 30 },
+      { real: 410, fake: 20 },
+      { real: 390, fake: 15 },
+      { real: 450, fake: 20 },
+      { real: 480, fake: 25 },
+      { real: 520, fake: 30 }
+    ];
+
+    const width = 700;
+    const height = 180;
+    
+    const maxReal = Math.max(...data.map(d => d.real));
+    const maxFake = Math.max(...data.map(d => d.fake));
+    const maxValue = Math.max(maxReal, maxFake) + 50; // padding
+
+    // Generate Path Data
+    const generatePoints = (type) => {
+      return data.map((d, i) => {
+        const x = (i / (data.length - 1)) * width;
+        const y = height - ((d[type] / maxValue) * height);
+        return `${x},${y}`;
+      }).join(' ');
+    };
+
+    const realPoints = generatePoints('real');
+    const fakePoints = generatePoints('fake');
+
+    const realFillPath = `M0,${height} L${realPoints.split(' ').join(' L')} L${width},${height} Z`;
+    const fakeFillPath = `M0,${height} L${fakePoints.split(' ').join(' L')} L${width},${height} Z`;
+    
+    const lastRealY = height - ((data[data.length-1].real / maxValue) * height);
+    const lastFakeY = height - ((data[data.length-1].fake / maxValue) * height);
+
+    const svg = `
+      <svg id="brand-ai-chart" viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible" preserveAspectRatio="none">
+        <!-- Grid lines -->
+        <line x1="0" y1="${height/2}" x2="${width}" y2="${height/2}" stroke="rgba(255,255,255,0.05)" stroke-dasharray="4" />
+        <line x1="0" y1="${height}" x2="${width}" y2="${height}" stroke="rgba(255,255,255,0.1)" />
+        
+        <defs>
+          <linearGradient id="realFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(255,255,255,0.25)"/>
+            <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+          </linearGradient>
+          <linearGradient id="fakeFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(239,68,68,0.25)"/>
+            <stop offset="100%" stop-color="rgba(239,68,68,0)"/>
+          </linearGradient>
+          <clipPath id="ai-clip">
+            <rect id="ai-clip-rect" x="0" y="0" width="0" height="200"/>
+          </clipPath>
+        </defs>
+        
+        <g clip-path="url(#ai-clip)">
+          <!-- Fake Views Area & Line -->
+          <path d="${fakeFillPath}" fill="url(#fakeFill)"/>
+          <polyline points="${fakePoints}" stroke="rgba(239,68,68,0.8)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+          <circle cx="${width}" cy="${lastFakeY}" r="4" fill="#ef4444" style="filter: drop-shadow(0 0 6px rgba(239,68,68,0.9))"/>
+
+          <!-- Real Views Area & Line -->
+          <path d="${realFillPath}" fill="url(#realFill)"/>
+          <polyline points="${realPoints}" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+          <circle cx="${width}" cy="${lastRealY}" r="4" fill="white" style="filter: drop-shadow(0 0 6px rgba(255,255,255,0.9))"/>
+        </g>
+      </svg>
+    `;
+    
+    container.innerHTML = svg;
+    
+    // Add hover tooltips
+    data.forEach((val, i) => {
+        const xPercent = (i / (data.length - 1)) * 100;
+        const pointHover = document.createElement('div');
+        pointHover.className = 'absolute top-0 bottom-0 w-8 -ml-4 cursor-pointer group z-10';
+        pointHover.style.left = `${xPercent}%`;
+        
+        const tooltip = document.createElement('div');
+        tooltip.className = 'absolute top-0 left-1/2 -translate-x-1/2 -translate-y-full mb-2 bg-white text-black text-[10px] font-bold px-2 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap leading-tight shadow-xl';
+        tooltip.innerHTML = `Real: ${val.real}K<br/><span class="text-red-500">Fake: ${val.fake}K</span>`;
+        
+        pointHover.appendChild(tooltip);
+        container.appendChild(pointHover);
+    });
+
+    // Animate Graph Sweep
+    setTimeout(() => {
+      const clip = document.getElementById('ai-clip-rect');
+      if(clip) {
+        const dur = 2400;
+        const start = performance.now();
+        const animateChart = (now) => {
+          const p = Math.min((now - start) / dur, 1);
+          const e = 1 - Math.pow(1 - p, 3); // cubic ease-out
+          clip.setAttribute('width', (e * width).toString());
+          if(p < 1) requestAnimationFrame(animateChart);
+        };
+        requestAnimationFrame(animateChart);
+      }
+    }, 400); // Trigger after the container fades in (0.4s delay)
+  };
+
+  // Run animations on load
+  window.addEventListener('load', () => {
+    animateCounters();
+    renderAILineChart();
+    setTimeout(() => {
+      document.querySelectorAll('.progress-bar').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+    }, 100);
+  });
+</script>
+</body>
+</html>

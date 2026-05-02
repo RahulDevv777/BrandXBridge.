@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Air Max Day Push — Campaign Analytics</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Outfit']}}}}</script>
+<style>
+:root{color-scheme:dark} html,body{background:#06030C;font-family:'Outfit',sans-serif;color:rgba(255,255,255,.92)}
+.glass{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);backdrop-filter:blur(20px)}
+.glass-strong{background:rgba(10,5,20,.6);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(30px)}
+.text-bxb-glow{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.6) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 20px rgba(255,255,255,.2)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;opacity:0}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-20 glass-strong px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-4">
+      <a href="brand-campaigns.html" class="text-[13px] text-white/50 hover:text-white/90 transition px-3 py-1.5 rounded-full hover:bg-white/5">← Back</a>
+      <div><h1 class="text-xl font-medium tracking-tight">Air Max Day Push</h1><p class="text-[12px] text-green-400/80 mt-0.5 flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse"></span> Active Campaign</p></div>
+    </div>
+    <button class="bg-white text-[#0A0514] px-4 py-2 rounded-full text-[13px] font-medium hover:bg-white/90 transition">
+      Edit Campaign
+    </button>
+  </header>
+  
+  <main class="p-6 sm:p-8 space-y-6 max-w-7xl mx-auto w-full">
+    <!-- Top Stats -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="glass p-6 rounded-2xl fade-in" style="animation-delay: 0s">
+        <div class="text-[12px] text-white/40 uppercase tracking-widest mb-2">Total Impressions</div>
+        <div class="text-3xl font-light text-bxb-glow flex items-end gap-1"><span class="ov-counter" data-target="12.1">0</span>M <span class="text-green-400 text-[14px] mb-1 font-medium">+24%</span></div>
+      </div>
+      <div class="glass p-6 rounded-2xl fade-in" style="animation-delay: 0.1s">
+        <div class="text-[12px] text-white/40 uppercase tracking-widest mb-2">Engagements</div>
+        <div class="text-3xl font-light text-bxb-glow flex items-end gap-1"><span class="ov-counter" data-target="680">0</span>K <span class="text-green-400 text-[14px] mb-1 font-medium">+18%</span></div>
+      </div>
+      <div class="glass p-6 rounded-2xl fade-in" style="animation-delay: 0.2s">
+        <div class="text-[12px] text-white/40 uppercase tracking-widest mb-2">Avg. ER</div>
+        <div class="text-3xl font-light text-bxb-glow flex items-end gap-1"><span class="ov-counter" data-target="5.6">0</span>%</div>
+      </div>
+      <div class="glass p-6 rounded-2xl fade-in" style="animation-delay: 0.3s">
+        <div class="text-[12px] text-white/40 uppercase tracking-widest mb-2">Total Spent</div>
+        <div class="text-3xl font-light text-bxb-glow flex items-end gap-1">₹<span class="ov-counter" data-target="2.1">0</span>L <span class="text-white/30 text-[14px] mb-1 font-medium">/ ₹2.5L</span></div>
+      </div>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+      <!-- Chart Area -->
+      <div class="lg:col-span-2 glass rounded-2xl p-6 fade-in" style="animation-delay: 0.4s">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-sm font-medium text-white/90">Daily Impressions (Air Max)</h2>
+        </div>
+        <div class="h-64 relative flex items-end gap-2 px-2" id="bar-chart">
+          <!-- Bars injected via JS for animation -->
+        </div>
+        <div class="flex justify-between text-[11px] text-white/40 mt-4 px-2">
+          <span>Day 1</span><span>Day 7</span><span>Day 14</span>
+        </div>
+      </div>
+
+      <!-- Approved Creators -->
+      <div class="glass rounded-2xl p-6 fade-in" style="animation-delay: 0.5s">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-sm font-medium text-white/90">Active Creators (62)</h2>
+          <a href="#" class="text-[12px] text-white/40 hover:text-white transition">View All</a>
+        </div>
+        <div class="space-y-4">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-white/10 overflow-hidden"><img src="https://ui-avatars.com/api/?name=Rohan+K&background=random&color=fff" class="w-full h-full object-cover"></div>
+            <div class="flex-1"><div class="text-[14px] font-medium text-white/90">Rohan Kumar</div><div class="text-[11px] text-green-400 mt-0.5">Asset Live • 3.2M Views</div></div>
+            <button class="text-[11px] px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 transition">Link</button>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-white/10 overflow-hidden"><img src="https://ui-avatars.com/api/?name=Neha+S&background=random&color=fff" class="w-full h-full object-cover"></div>
+            <div class="flex-1"><div class="text-[14px] font-medium text-white/90">Neha Singh</div><div class="text-[11px] text-green-400 mt-0.5">Asset Live • 1.8M Views</div></div>
+            <button class="text-[11px] px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 transition">Link</button>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-white/10 overflow-hidden"><img src="https://ui-avatars.com/api/?name=Kabir+M&background=random&color=fff" class="w-full h-full object-cover"></div>
+            <div class="flex-1"><div class="text-[14px] font-medium text-white/90">Kabir Mehta</div><div class="text-[11px] text-green-400 mt-0.5">Asset Live • 1.1M Views</div></div>
+            <button class="text-[11px] px-3 py-1.5 rounded bg-white/5 hover:bg-white/10 transition">Link</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Counter Animation
+    const animateCounters = () => {
+      document.querySelectorAll('.ov-counter').forEach(el => {
+        const target = parseFloat(el.getAttribute('data-target'));
+        const duration = 2000;
+        const start = performance.now();
+        const isDecimal = target % 1 !== 0;
+
+        const update = (currentTime) => {
+          const elapsed = currentTime - start;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease out expo
+          const easeOut = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
+          const current = easeOut * target;
+          
+          el.innerText = isDecimal ? current.toFixed(1) : Math.floor(current);
+          if (progress < 1) requestAnimationFrame(update);
+        };
+        requestAnimationFrame(update);
+      });
+    };
+
+    // Chart Bar Animation
+    const renderChart = () => {
+      const container = document.getElementById('bar-chart');
+      const data = [20, 45, 80, 110, 150, 200, 180, 250, 310, 290, 350, 400, 420, 500];
+      const max = Math.max(...data);
+
+      data.forEach((val, i) => {
+        const bar = document.createElement('div');
+        bar.className = 'flex-1 bg-white/10 rounded-t-sm hover:bg-white/30 transition-all duration-300 relative group cursor-pointer';
+        bar.style.height = '0%';
+        bar.style.transitionDelay = `${i * 0.05}s`;
+        
+        const tooltip = document.createElement('div');
+        tooltip.className = 'absolute -top-8 left-1/2 -translate-x-1/2 bg-white text-black text-[10px] font-bold px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10';
+        tooltip.innerText = `${val}K`;
+        bar.appendChild(tooltip);
+
+        container.appendChild(bar);
+
+        // Trigger height animation
+        setTimeout(() => {
+          bar.style.height = `${(val / max) * 100}%`;
+        }, 100);
+      });
+    };
+
+    // Run animations on load
+    window.addEventListener('load', () => {
+      animateCounters();
+      renderChart();
+    });
+  </script>
+</body>
+</html>

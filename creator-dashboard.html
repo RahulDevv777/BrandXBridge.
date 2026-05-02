@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#0A0514"/>
+<title>Creator Dashboard — BrandXBridge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{fontFamily:{sans:['Outfit','ui-sans-serif','system-ui']},colors:{bxb:{ink:'#0A0514',inkDeep:'#06030C',violet:'#6D28D9',glow:'#8B5CF6'}}}}}
+</script>
+<style>
+:root{color-scheme:dark}
+html,body{background:#06030C}
+body{font-family:'Outfit',ui-sans-serif,system-ui,sans-serif;color:rgba(255,255,255,.92);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:rgba(168,85,247,.4);color:#fff}
+.glass{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(20px) saturate(140%)}
+.glass-strong{background:rgba(10,5,20,.6);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(30px) saturate(160%)}
+.sidebar-link{display:flex;align-items:center;gap:.75rem;padding:.625rem 1rem;border-radius:.75rem;font-size:.875rem;color:rgba(255,255,255,.55);transition:all .3s}
+.sidebar-link:hover,.sidebar-link.active{background:rgba(255,255,255,.06);color:rgba(255,255,255,.95)}
+.sidebar-link.active{border:1px solid rgba(255,255,255,.08)}
+.stat-card{animation:fadeUp .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+.stat-card:nth-child(2){animation-delay:.1s}.stat-card:nth-child(3){animation-delay:.2s}.stat-card:nth-child(4){animation-delay:.3s}
+.campaign-row{animation:fadeUp .7s cubic-bezier(.16,1,.3,1) both}
+.campaign-row:nth-child(2){animation-delay:.08s}.campaign-row:nth-child(3){animation-delay:.16s}.campaign-row:nth-child(4){animation-delay:.24s}
+.btn-primary{background:#fff;color:#0A0514;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .4s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(0,0,0,.45)}
+@keyframes pulse-dot{0%,100%{opacity:.4}50%{opacity:1}}
+.pulse-dot{animation:pulse-dot 2s ease-in-out infinite}
+.notif-panel{position:absolute;top:calc(100% + 8px);right:0;width:340px;background:#0f0a1a;border:1px solid rgba(255,255,255,.08);border-radius:1rem;padding:1rem;opacity:0;transform:translateY(-8px);pointer-events:none;transition:all .3s cubic-bezier(.16,1,.3,1);z-index:50}
+.notif-panel.open{opacity:1;transform:none;pointer-events:auto}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-bg.open{opacity:1;pointer-events:auto}
+.modal-bg.open .modal-box{transform:none;opacity:1}
+.modal-box{background:#0f0a1a;border:1px solid rgba(255,255,255,.08);border-radius:1.5rem;padding:2rem;max-width:480px;width:90%;transform:translateY(20px);opacity:0;transition:all .4s cubic-bezier(.16,1,.3,1)}
+.input-field{width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:.75rem;padding:.625rem 1rem;font-size:.875rem;color:rgba(255,255,255,.9);transition:border-color .3s}
+.input-field:focus{outline:none;border-color:rgba(255,255,255,.2)}
+.toast{position:fixed;bottom:2rem;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(20px);border-radius:1rem;padding:.75rem 1.5rem;font-size:.875rem;color:rgba(255,255,255,.9);opacity:0;pointer-events:none;transition:all .4s cubic-bezier(.16,1,.3,1);z-index:200}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body class="min-h-screen flex">
+
+<!-- Sidebar -->
+<aside class="hidden lg:flex flex-col w-[260px] min-h-screen border-r border-white/[0.06] bg-[#06030C] p-5 fixed top-0 left-0 z-30">
+  <div class="mb-10 px-2">
+    <a href="index.html" class="flex items-baseline gap-1">
+      <span class="text-lg font-medium tracking-tight text-white/95">BrandXBridge</span>
+      <span class="text-white/35 text-[10px]">®</span>
+    </a>
+    <div class="text-[14px] text-white/40 mt-0.5 tracking-wide">Creators</div>
+  </div>
+
+  <nav class="flex-1 space-y-1">
+    <a href="creator-dashboard.html" class="sidebar-link active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</a>
+    <a href="campaigns.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>Campaigns</a>
+    <a href="earnings.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1"/></svg>Earnings</a>
+    <a href="analytics-page.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>Analytics</a>
+    <a href="settings.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings</a>
+  </nav>
+
+  <div class="mt-auto pt-6 border-t border-white/[0.06]">
+    <div class="flex items-center gap-3 px-2">
+      <div class="w-9 h-9 rounded-full bg-white/10 grid place-items-center text-sm font-medium text-white/80">R</div>
+      <div>
+        <div class="text-sm font-medium text-white/90">Rahul Dev</div>
+        <div class="text-[11px] text-white/40">Creator · Bronze</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Main Content -->
+<main class="flex-1 lg:ml-[260px] min-h-screen">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-20 glass-strong px-6 py-4 flex items-center justify-between">
+    <div>
+      <h1 class="text-xl font-medium tracking-tight">Dashboard</h1>
+      <p class="text-[12px] text-white/40 mt-0.5">Welcome back, Rahul</p>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="text-[13px] text-white/50 hover:text-white/90 transition px-3 py-1.5 rounded-full hover:bg-white/5">← Back to site</a>
+      <div class="relative">
+        <button onclick="document.getElementById('notif-panel').classList.toggle('open')" class="relative w-9 h-9 rounded-full bg-white/[0.04] border border-white/[0.08] grid place-items-center hover:bg-white/[0.08] transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <span id="notif-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-bxb-glow pulse-dot"></span>
+        </button>
+        <div id="notif-panel" class="notif-panel">
+          <div class="flex justify-between items-center mb-3"><span class="text-sm font-medium text-white/90">Notifications</span><button onclick="document.querySelectorAll('.notif-unread').forEach(n=>{n.classList.remove('notif-unread');n.querySelector('.w-1\\.5')?.remove()});document.getElementById('notif-dot').style.display='none'" class="text-[11px] text-white/40 hover:text-white/70">Mark all read</button></div>
+          <div class="space-y-2 max-h-[300px] overflow-y-auto">
+            <div class="notif-unread flex gap-3 p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.04]"><div class="w-1.5 h-1.5 rounded-full bg-bxb-glow mt-1.5 shrink-0"></div><div><div class="text-[13px] text-white/80">Payment of <strong>₹2,480</strong> credited</div><div class="text-[10px] text-white/30 mt-0.5">2 hours ago</div></div></div>
+            <div class="notif-unread flex gap-3 p-2.5 rounded-lg bg-white/[0.03] border border-white/[0.04]"><div class="w-1.5 h-1.5 rounded-full bg-bxb-glow mt-1.5 shrink-0"></div><div><div class="text-[13px] text-white/80">Nike post <strong>approved</strong> — now earning</div><div class="text-[10px] text-white/30 mt-0.5">5 hours ago</div></div></div>
+            <div class="flex gap-3 p-2.5 rounded-lg hover:bg-white/[0.02] transition"><div><div class="text-[13px] text-white/60">boAt crossed 25K views milestone</div><div class="text-[10px] text-white/25 mt-0.5">Yesterday</div></div></div>
+            <div class="flex gap-3 p-2.5 rounded-lg hover:bg-white/[0.02] transition"><div><div class="text-[13px] text-white/60">Mamaearth submission under review</div><div class="text-[10px] text-white/25 mt-0.5">Yesterday</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="p-6 sm:p-8 space-y-8">
+
+    <!-- Stats Row -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="stat-card glass rounded-2xl p-5">
+        <div class="text-[11px] uppercase tracking-[.18em] text-white/40 mb-3">Total Earnings</div>
+        <div class="ov-counter text-3xl font-light text-white" data-prefix="₹" data-target="12480">₹0</div>
+        <div class="text-[12px] text-green-400/70 mt-2 flex items-center gap-1">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+          +32.5% this week
+        </div>
+      </div>
+      <div class="stat-card glass rounded-2xl p-5">
+        <div class="text-[11px] uppercase tracking-[.18em] text-white/40 mb-3">Total Views</div>
+        <div class="ov-counter text-3xl font-light text-white" data-target="184200">0</div>
+        <div class="text-[12px] text-green-400/70 mt-2 flex items-center gap-1">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+          +18.2% this week
+        </div>
+      </div>
+      <div class="stat-card glass rounded-2xl p-5">
+        <div class="text-[11px] uppercase tracking-[.18em] text-white/40 mb-3">Active Campaigns</div>
+        <div class="ov-counter text-3xl font-light text-white" data-target="4">0</div>
+        <div class="text-[12px] text-white/30 mt-2">2 pending review</div>
+      </div>
+      <div class="stat-card glass rounded-2xl p-5">
+        <div class="text-[11px] uppercase tracking-[.18em] text-white/40 mb-3">Creator Tier</div>
+        <div class="text-3xl font-light text-white">Bronze</div>
+        <div class="text-[12px] text-white/30 mt-2">68% to Silver</div>
+        <div class="mt-2 h-1 rounded-full bg-white/[0.06] overflow-hidden"><div id="tier-bar" class="h-full rounded-full bg-white/40 transition-all duration-[2000ms] ease-[cubic-bezier(0.16,1,0.3,1)]" style="width:0%"></div></div>
+      </div>
+    </div>
+
+    <!-- Two-column layout: Earnings Chart + Active Campaigns -->
+    <div class="grid lg:grid-cols-5 gap-6">
+
+      <!-- Earnings Chart -->
+      <div class="lg:col-span-3 glass rounded-2xl p-6">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <div class="text-sm font-medium text-white/90">Earnings Overview</div>
+            <div class="text-[12px] text-white/40 mt-0.5">Last 7 days</div>
+          </div>
+          <div class="flex gap-1 text-[11px]">
+            <button class="px-3 py-1 rounded-full bg-white/[0.08] text-white/80">7D</button>
+            <button class="px-3 py-1 rounded-full text-white/40 hover:bg-white/[0.04] transition">30D</button>
+            <button class="px-3 py-1 rounded-full text-white/40 hover:bg-white/[0.04] transition">All</button>
+          </div>
+        </div>
+        <div class="relative h-[220px]">
+          <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none">
+            <line x1="0" y1="25%" x2="100%" y2="25%" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="0" y1="50%" x2="100%" y2="50%" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="0" y1="75%" x2="100%" y2="75%" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+          </svg>
+          <svg id="earnings-chart" class="absolute inset-0 w-full h-full" viewBox="0 0 700 220" preserveAspectRatio="none" fill="none">
+            <defs>
+              <linearGradient id="eFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="rgba(255,255,255,0.25)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </linearGradient>
+              <clipPath id="ov-clip">
+                <rect id="ov-clip-rect" x="0" y="0" width="0" height="220"/>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#ov-clip)">
+              <path id="ov-fill" d="M0,180 L116,150 L233,120 L350,140 L466,90 L583,60 L700,30 L700,220 L0,220 Z" fill="url(#eFill)"/>
+              <polyline id="ov-line" points="0,180 116,150 233,120 350,140 466,90 583,60 700,30" stroke="rgba(255,255,255,0.8)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+              <circle cx="700" cy="30" r="4" fill="white" style="filter: drop-shadow(0 0 6px rgba(255,255,255,0.9))"/>
+            </g>
+          </svg>
+          <div class="absolute left-0 top-0 h-full flex flex-col justify-between text-[10px] text-white/20 pointer-events-none">
+            <span>₹3K</span><span>₹2K</span><span>₹1K</span><span>₹0</span>
+          </div>
+        </div>
+        <div class="flex justify-between text-[10px] text-white/25 mt-3">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+        </div>
+      </div>
+
+      <!-- Active Campaigns -->
+      <div class="lg:col-span-2 glass rounded-2xl p-6">
+        <div class="flex justify-between items-center mb-5">
+          <div class="text-sm font-medium text-white/90">Active Campaigns</div>
+          <a href="campaigns.html" class="text-[12px] text-white/40 hover:text-white/70 transition">View all →</a>
+        </div>
+        <div class="space-y-3">
+          <div class="campaign-row rounded-xl bg-white/[0.02] border border-white/[0.06] p-4">
+            <div class="flex justify-between items-start mb-2">
+              <div class="text-sm font-medium text-white/90">Nike Summer Drop</div>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-green-500/10 text-green-400/80 border border-green-500/20">Live</span>
+            </div>
+            <div class="flex gap-4 text-[11px] text-white/40">
+              <span>₹1.20 / view</span><span>12,400 views</span>
+            </div>
+            <div class="mt-3 h-1 rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-white/50" style="width:62%"></div></div>
+            <div class="text-[10px] text-white/25 mt-1">62% of target reached</div>
+          </div>
+          <div class="campaign-row rounded-xl bg-white/[0.02] border border-white/[0.06] p-4">
+            <div class="flex justify-between items-start mb-2">
+              <div class="text-sm font-medium text-white/90">boAt Earbuds Launch</div>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-green-500/10 text-green-400/80 border border-green-500/20">Live</span>
+            </div>
+            <div class="flex gap-4 text-[11px] text-white/40">
+              <span>₹0.80 / view</span><span>28,100 views</span>
+            </div>
+            <div class="mt-3 h-1 rounded-full bg-white/[0.06] overflow-hidden"><div class="h-full rounded-full bg-white/30" style="width:84%"></div></div>
+            <div class="text-[10px] text-white/25 mt-1">84% of target reached</div>
+          </div>
+          <div class="campaign-row rounded-xl bg-white/[0.02] border border-white/[0.06] p-4">
+            <div class="flex justify-between items-start mb-2">
+              <div class="text-sm font-medium text-white/90">Mamaearth Face Wash</div>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-yellow-500/10 text-yellow-400/80 border border-yellow-500/20">Review</span>
+            </div>
+            <div class="flex gap-4 text-[11px] text-white/40">
+              <span>₹0.50 / view</span><span>Pending approval</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Row: Recent Activity + Quick Actions -->
+    <div class="grid lg:grid-cols-5 gap-6">
+
+      <!-- Recent Activity -->
+      <div class="lg:col-span-3 glass rounded-2xl p-6">
+        <div class="text-sm font-medium text-white/90 mb-5">Recent Activity</div>
+        <div class="space-y-4">
+          <div class="flex items-start gap-4">
+            <div class="mt-1 w-2 h-2 rounded-full bg-green-400/60 shrink-0"></div>
+            <div class="flex-1">
+              <div class="text-sm text-white/80">Payment of <strong class="text-white">₹2,480</strong> credited to your bank</div>
+              <div class="text-[11px] text-white/30 mt-0.5">2 hours ago</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="mt-1 w-2 h-2 rounded-full bg-white/30 shrink-0"></div>
+            <div class="flex-1">
+              <div class="text-sm text-white/80">Nike Summer Drop post approved — <strong class="text-white">now earning</strong></div>
+              <div class="text-[11px] text-white/30 mt-0.5">5 hours ago</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="mt-1 w-2 h-2 rounded-full bg-white/30 shrink-0"></div>
+            <div class="flex-1">
+              <div class="text-sm text-white/80">boAt campaign crossed <strong class="text-white">25,000 views</strong> milestone</div>
+              <div class="text-[11px] text-white/30 mt-0.5">Yesterday</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="mt-1 w-2 h-2 rounded-full bg-yellow-400/50 shrink-0"></div>
+            <div class="flex-1">
+              <div class="text-sm text-white/80">Mamaearth submission is <strong class="text-white">under review</strong></div>
+              <div class="text-[11px] text-white/30 mt-0.5">Yesterday</div>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <div class="mt-1 w-2 h-2 rounded-full bg-white/30 shrink-0"></div>
+            <div class="flex-1">
+              <div class="text-sm text-white/80">You earned <strong class="text-white">2x performance bonus</strong> on Sugar Cosmetics</div>
+              <div class="text-[11px] text-white/30 mt-0.5">3 days ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions + Available Campaigns -->
+      <div class="lg:col-span-2 space-y-6">
+        <div class="glass rounded-2xl p-6">
+          <div class="text-sm font-medium text-white/90 mb-4">Quick Actions</div>
+          <div class="space-y-2">
+            <a href="campaigns.html" class="w-full text-left text-sm rounded-xl bg-white/[0.03] border border-white/[0.06] p-3.5 text-white/70 hover:bg-white/[0.06] hover:text-white transition flex items-center gap-3">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              Browse new campaigns
+            </a>
+            <button onclick="document.getElementById('submit-modal').classList.add('open')" class="w-full text-left text-sm rounded-xl bg-white/[0.03] border border-white/[0.06] p-3.5 text-white/70 hover:bg-white/[0.06] hover:text-white transition flex items-center gap-3">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Submit new content
+            </button>
+            <a href="earnings.html" class="w-full text-left text-sm rounded-xl bg-white/[0.03] border border-white/[0.06] p-3.5 text-white/70 hover:bg-white/[0.06] hover:text-white transition flex items-center gap-3">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1"/></svg>
+              Request payout
+            </a>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-6">
+          <div class="flex justify-between items-center mb-4">
+            <div class="text-sm font-medium text-white/90">Available Campaigns</div>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-bxb-glow/10 text-bxb-glow border border-bxb-glow/20">12 new</span>
+          </div>
+          <div class="space-y-2.5">
+            <div class="rounded-xl bg-white/[0.02] border border-white/[0.06] p-3.5 flex justify-between items-center">
+              <div>
+                <div class="text-sm text-white/80">Zomato — Food Vlog</div>
+                <div class="text-[11px] text-white/35 mt-0.5">₹1.50/view · Ends in 5 days</div>
+              </div>
+              <button onclick="this.textContent='✓ Joined';this.disabled=true;this.classList.add('opacity-60');showToast('Joined Zomato campaign ✓')" class="text-[11px] px-3 py-1.5 rounded-full bg-white/[0.06] text-white/70 hover:bg-white/10 transition">Join</button>
+            </div>
+            <div class="rounded-xl bg-white/[0.02] border border-white/[0.06] p-3.5 flex justify-between items-center">
+              <div>
+                <div class="text-sm text-white/80">PhonePe — UPI Push</div>
+                <div class="text-[11px] text-white/35 mt-0.5">₹0.90/view · Ends in 12 days</div>
+              </div>
+              <button onclick="this.textContent='✓ Joined';this.disabled=true;this.classList.add('opacity-60');showToast('Joined PhonePe campaign ✓')" class="text-[11px] px-3 py-1.5 rounded-full bg-white/[0.06] text-white/70 hover:bg-white/10 transition">Join</button>
+            </div>
+            <div class="rounded-xl bg-white/[0.02] border border-white/[0.06] p-3.5 flex justify-between items-center">
+              <div>
+                <div class="text-sm text-white/80">Lenskart — Try On</div>
+                <div class="text-[11px] text-white/35 mt-0.5">₹2.00/view · Ends in 3 days</div>
+              </div>
+              <button onclick="this.textContent='✓ Joined';this.disabled=true;this.classList.add('opacity-60');showToast('Joined Lenskart campaign ✓')" class="text-[11px] px-3 py-1.5 rounded-full bg-white/[0.06] text-white/70 hover:bg-white/10 transition">Join</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Submit Content Modal -->
+<div id="submit-modal" class="modal-bg" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <div class="text-lg font-medium text-white/95 mb-1">Submit New Content</div>
+    <p class="text-[13px] text-white/40 mb-5">Upload your post link for an active campaign.</p>
+    <div class="space-y-4">
+      <div><label class="text-[12px] text-white/50 block mb-1.5">Campaign</label><select class="input-field appearance-none"><option>Nike Summer Drop</option><option>boAt Earbuds Launch</option><option>Mamaearth Face Wash</option></select></div>
+      <div><label class="text-[12px] text-white/50 block mb-1.5">Platform</label><select class="input-field appearance-none"><option>Instagram Reels</option><option>YouTube Shorts</option><option>TikTok</option><option>Twitter X</option></select></div>
+      <div><label class="text-[12px] text-white/50 block mb-1.5">Post URL</label><input type="url" placeholder="https://instagram.com/reel/..." class="input-field"/></div>
+      <button onclick="this.textContent='✓ Submitted for Review';this.disabled=true;setTimeout(()=>document.getElementById('submit-modal').classList.remove('open'),1500)" class="w-full bg-white text-[#0A0514] font-medium rounded-xl py-3 text-sm hover:bg-white/90 transition">Submit Content</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script>
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+document.addEventListener('click',e=>{const p=document.getElementById('notif-panel');const b=e.target.closest('button');if(p&&p.classList.contains('open')&&!p.contains(e.target)&&(!b||!b.closest('.relative'))){p.classList.remove('open')}})
+
+// ─── Overview Animations ───
+setTimeout(()=>{
+  // Counters
+  document.querySelectorAll('.ov-counter').forEach((el,idx)=>{
+    const target=parseFloat(el.dataset.target);
+    const prefix=el.dataset.prefix||'';
+    const dur=2000;
+    setTimeout(()=>{
+      const s=performance.now();
+      const tick=now=>{
+        const p=Math.min((now-s)/dur,1);
+        const e=1-Math.pow(1-p,3);
+        el.textContent=prefix+Math.floor(e*target).toLocaleString('en-IN');
+        if(p<1)requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    },idx*120);
+  });
+  // Tier bar
+  const tb=document.getElementById('tier-bar');
+  if(tb)tb.style.width='68%';
+  // Chart intersection observer & JS animation for smooth "left to right" sweep
+  const chartTarget = document.getElementById('earnings-chart');
+  if(chartTarget) {
+    const ob = new IntersectionObserver((entries) => {
+      if(entries[0].isIntersecting) {
+        ob.disconnect();
+        const clip = document.getElementById('ov-clip-rect');
+        const dur = 2400;
+        const start = performance.now();
+        const animateChart = (now) => {
+          const p = Math.min((now - start) / dur, 1);
+          const e = 1 - Math.pow(1 - p, 3); // cubic ease-out
+          if(clip) clip.setAttribute('width', (e * 700).toString());
+          if(p < 1) requestAnimationFrame(animateChart);
+        };
+        requestAnimationFrame(animateChart);
+      }
+    }, { threshold: 0.2 });
+    ob.observe(chartTarget);
+  }
+},300);
+</script>
+</body>
+</html>

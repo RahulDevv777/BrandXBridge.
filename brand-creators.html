@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<title>Top Creators — Brand Dashboard</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Outfit']}}}}</script>
+<style>
+:root{color-scheme:dark} html,body{background:#06030C;font-family:'Outfit',sans-serif;color:rgba(255,255,255,.92)}
+.glass-strong{background:rgba(10,5,20,.6);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(30px)}
+.sidebar-link{display:flex;align-items:center;gap:.75rem;padding:.625rem 1rem;border-radius:.75rem;font-size:.875rem;color:rgba(255,255,255,.55);transition:all .3s}
+.sidebar-link:hover,.sidebar-link.active{background:rgba(255,255,255,.06);color:rgba(255,255,255,.95)}
+.sidebar-link.active{border:1px solid rgba(255,255,255,.08)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;opacity:0}
+</style>
+</head>
+<body class="min-h-screen flex">
+<aside class="hidden lg:flex flex-col w-[260px] min-h-screen border-r border-white/[0.06] bg-[#06030C] p-5 fixed top-0 left-0">
+  <div class="mb-10 px-2"><a href="index.html" class="flex items-baseline gap-1"><span class="text-lg font-medium text-white/95">BrandXBridge</span><span class="text-white/35 text-[10px]">®</span></a><div class="text-[14px] text-white/40 mt-0.5 tracking-wide">Brands</div></div>
+  <nav class="flex-1 space-y-1">
+    <a href="brand-dashboard.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</a>
+    <a href="brand-campaigns.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>Campaigns</a>
+    <a href="brand-creators.html" class="sidebar-link active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>Top Creators</a>
+    <a href="brand-analytics.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>Analytics</a>
+    <a href="brand-settings.html" class="sidebar-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings</a>
+  </nav>
+</aside>
+<main class="flex-1 lg:ml-[260px] min-h-screen">
+  <header class="sticky top-0 z-20 glass-strong px-6 py-4 flex items-center justify-between">
+    <div><h1 class="text-xl font-medium tracking-tight">Top Creators</h1><p class="text-[12px] text-white/40 mt-0.5">Directory of your 142 active creators</p></div>
+    <div class="flex items-center gap-4">
+      <a href="brand-dashboard.html" class="text-[13px] text-white/50 hover:text-white/90 transition px-3 py-1.5 rounded-full hover:bg-white/5">← Dashboard</a>
+      <div class="relative hidden sm:block">
+        <input type="text" placeholder="Search creators..." class="w-64 bg-white/5 border border-white/10 rounded-full pl-10 pr-4 py-2 text-[13px] text-white placeholder-white/30 focus:outline-none focus:border-white/30 transition">
+        <svg class="absolute left-3.5 top-2.5 text-white/30" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </div>
+    </div>
+  </header>
+  
+  <div class="p-6 sm:p-8 space-y-6">
+    <!-- Filters -->
+    <div class="flex items-center gap-2 overflow-x-auto pb-2" id="creator-filters">
+      <button class="filter-btn px-4 py-1.5 rounded-full bg-white/10 text-white text-[12px] whitespace-nowrap" data-filter="all">All Creators</button>
+      <button class="filter-btn px-4 py-1.5 rounded-full border border-white/10 text-white/60 hover:text-white hover:bg-white/5 transition text-[12px] whitespace-nowrap" data-filter="tech">Tech & Gadgets</button>
+      <button class="filter-btn px-4 py-1.5 rounded-full border border-white/10 text-white/60 hover:text-white hover:bg-white/5 transition text-[12px] whitespace-nowrap" data-filter="fitness">Fitness</button>
+      <button class="filter-btn px-4 py-1.5 rounded-full border border-white/10 text-white/60 hover:text-white hover:bg-white/5 transition text-[12px] whitespace-nowrap" data-filter="lifestyle">Lifestyle</button>
+      <button class="filter-btn px-4 py-1.5 rounded-full border border-white/10 text-white/60 hover:text-white hover:bg-white/5 transition text-[12px] whitespace-nowrap" data-filter="fashion">Fashion</button>
+    </div>
+
+    <!-- Creator Grid -->
+    <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-6" id="creator-grid">
+      
+      <div class="creator-card glass rounded-2xl p-6 flex flex-col items-center text-center fade-in" data-category="tech" style="animation-delay: 0s">
+        <div class="w-20 h-20 rounded-full bg-white/10 overflow-hidden mb-4">
+          <img src="https://ui-avatars.com/api/?name=Aarav+S&background=random&color=fff&size=150" alt="Aarav" class="w-full h-full object-cover mix-blend-luminosity opacity-90">
+        </div>
+        <h3 class="text-lg font-medium text-white/90">Aarav Sharma</h3>
+        <p class="text-[12px] text-white/40 mt-1">Tech & Gadgets • Mumbai</p>
+        <div class="grid grid-cols-3 w-full gap-4 mt-6 border-t border-white/10 pt-5">
+          <div><div class="text-[15px] font-medium">1.2M</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">Views</div></div>
+          <div><div class="text-[15px] font-medium">6.2%</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">ER</div></div>
+          <div><div class="text-[15px] font-medium">12</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">Collabs</div></div>
+        </div>
+        <div class="flex gap-2 w-full mt-6">
+          <a href="brand-creator-details.html" class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[13px] text-white transition block">View Analytics</a>
+          <button class="flex-1 py-2 rounded-xl bg-white text-[#0A0514] font-medium hover:bg-white/90 text-[13px] transition">Message</button>
+        </div>
+      </div>
+
+      <div class="creator-card glass rounded-2xl p-6 flex flex-col items-center text-center fade-in" data-category="fitness lifestyle" style="animation-delay: 0.1s">
+        <div class="w-20 h-20 rounded-full bg-white/10 overflow-hidden mb-4">
+          <img src="https://ui-avatars.com/api/?name=Priya+M&background=random&color=fff&size=150" alt="Priya" class="w-full h-full object-cover mix-blend-luminosity opacity-90">
+        </div>
+        <h3 class="text-lg font-medium text-white/90">Priya Menon</h3>
+        <p class="text-[12px] text-white/40 mt-1">Fitness & Lifestyle • Delhi</p>
+        <div class="grid grid-cols-3 w-full gap-4 mt-6 border-t border-white/10 pt-5">
+          <div><div class="text-[15px] font-medium">850K</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">Views</div></div>
+          <div><div class="text-[15px] font-medium">5.8%</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">ER</div></div>
+          <div><div class="text-[15px] font-medium">8</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">Collabs</div></div>
+        </div>
+        <div class="flex gap-2 w-full mt-6">
+          <a href="brand-creator-details.html" class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[13px] text-white transition block">View Analytics</a>
+          <button class="flex-1 py-2 rounded-xl bg-white text-[#0A0514] font-medium hover:bg-white/90 text-[13px] transition">Message</button>
+        </div>
+      </div>
+
+      <div class="creator-card glass rounded-2xl p-6 flex flex-col items-center text-center fade-in" data-category="fashion" style="animation-delay: 0.2s">
+        <div class="w-20 h-20 rounded-full bg-white/10 overflow-hidden mb-4">
+          <img src="https://ui-avatars.com/api/?name=Karan+V&background=random&color=fff&size=150" alt="Karan" class="w-full h-full object-cover mix-blend-luminosity opacity-90">
+        </div>
+        <h3 class="text-lg font-medium text-white/90">Karan Verma</h3>
+        <p class="text-[12px] text-white/40 mt-1">Sneakers & Fashion • Bengaluru</p>
+        <div class="grid grid-cols-3 w-full gap-4 mt-6 border-t border-white/10 pt-5">
+          <div><div class="text-[15px] font-medium">620K</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">Views</div></div>
+          <div><div class="text-[15px] font-medium text-white/90">7.1%</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">ER</div></div>
+          <div><div class="text-[15px] font-medium">15</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">Collabs</div></div>
+        </div>
+        <div class="flex gap-2 w-full mt-6">
+          <a href="brand-creator-details.html" class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[13px] text-white transition block">View Analytics</a>
+          <button class="flex-1 py-2 rounded-xl bg-white text-[#0A0514] font-medium hover:bg-white/90 text-[13px] transition">Message</button>
+        </div>
+      </div>
+
+      <div class="creator-card glass rounded-2xl p-6 flex flex-col items-center text-center fade-in" data-category="tech lifestyle" style="animation-delay: 0.3s">
+        <div class="w-20 h-20 rounded-full bg-white/10 overflow-hidden mb-4">
+          <img src="https://ui-avatars.com/api/?name=Rohan+K&background=random&color=fff&size=150" alt="Rohan" class="w-full h-full object-cover mix-blend-luminosity opacity-90">
+        </div>
+        <h3 class="text-lg font-medium text-white/90">Rohan Kumar</h3>
+        <p class="text-[12px] text-white/40 mt-1">Automotive & Lifestyle • Pune</p>
+        <div class="grid grid-cols-3 w-full gap-4 mt-6 border-t border-white/10 pt-5">
+          <div><div class="text-[15px] font-medium">1.5M</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">Views</div></div>
+          <div><div class="text-[15px] font-medium">8.4%</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">ER</div></div>
+          <div><div class="text-[15px] font-medium">21</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">Collabs</div></div>
+        </div>
+        <div class="flex gap-2 w-full mt-6">
+          <a href="brand-creator-details.html" class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[13px] text-white transition block">View Analytics</a>
+          <button class="flex-1 py-2 rounded-xl bg-white text-[#0A0514] font-medium hover:bg-white/90 text-[13px] transition">Message</button>
+        </div>
+      </div>
+
+      <div class="creator-card glass rounded-2xl p-6 flex flex-col items-center text-center fade-in" data-category="fashion lifestyle" style="animation-delay: 0.4s">
+        <div class="w-20 h-20 rounded-full bg-white/10 overflow-hidden mb-4">
+          <img src="https://ui-avatars.com/api/?name=Neha+S&background=random&color=fff&size=150" alt="Neha" class="w-full h-full object-cover mix-blend-luminosity opacity-90">
+        </div>
+        <h3 class="text-lg font-medium text-white/90">Neha Singh</h3>
+        <p class="text-[12px] text-white/40 mt-1">Beauty & Fashion • Mumbai</p>
+        <div class="grid grid-cols-3 w-full gap-4 mt-6 border-t border-white/10 pt-5">
+          <div><div class="text-[15px] font-medium">410K</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">Views</div></div>
+          <div><div class="text-[15px] font-medium">4.2%</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">ER</div></div>
+          <div><div class="text-[15px] font-medium">18</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">Collabs</div></div>
+        </div>
+        <div class="flex gap-2 w-full mt-6">
+          <a href="brand-creator-details.html" class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[13px] text-white transition block">View Analytics</a>
+          <button class="flex-1 py-2 rounded-xl bg-white text-[#0A0514] font-medium hover:bg-white/90 text-[13px] transition">Message</button>
+        </div>
+      </div>
+
+      <div class="creator-card glass rounded-2xl p-6 flex flex-col items-center text-center fade-in" data-category="lifestyle" style="animation-delay: 0.5s">
+        <div class="w-20 h-20 rounded-full bg-white/10 overflow-hidden mb-4">
+          <img src="https://ui-avatars.com/api/?name=Kabir+M&background=random&color=fff&size=150" alt="Kabir" class="w-full h-full object-cover mix-blend-luminosity opacity-90">
+        </div>
+        <h3 class="text-lg font-medium text-white/90">Kabir Mehta</h3>
+        <p class="text-[12px] text-white/40 mt-1">Vlogs & Lifestyle • Chennai</p>
+        <div class="grid grid-cols-3 w-full gap-4 mt-6 border-t border-white/10 pt-5">
+          <div><div class="text-[15px] font-medium">920K</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">Views</div></div>
+          <div><div class="text-[15px] font-medium">5.5%</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">ER</div></div>
+          <div><div class="text-[15px] font-medium">9</div><div class="text-[10px] text-white/40 uppercase tracking-widest mt-1">Collabs</div></div>
+        </div>
+        <div class="flex gap-2 w-full mt-6">
+          <a href="brand-creator-details.html" class="flex-1 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-[13px] text-white transition block">View Analytics</a>
+          <button class="flex-1 py-2 rounded-xl bg-white text-[#0A0514] font-medium hover:bg-white/90 text-[13px] transition">Message</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<script>
+  // Filter Backend Logic
+  document.addEventListener('DOMContentLoaded', () => {
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.creator-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        // 1. Update active button styles
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-white/10', 'text-white');
+          b.classList.add('border', 'border-white/10', 'text-white/60');
+        });
+        const activeBtn = e.target;
+        activeBtn.classList.remove('border', 'border-white/10', 'text-white/60');
+        activeBtn.classList.add('bg-white/10', 'text-white');
+
+        // 2. Get filter value
+        const filter = activeBtn.getAttribute('data-filter');
+
+        // 3. Filter cards
+        let visibleCount = 0;
+        cards.forEach(card => {
+          const categories = card.getAttribute('data-category').split(' ');
+          const isMatch = filter === 'all' || categories.includes(filter);
+
+          if (isMatch) {
+            card.style.display = 'flex';
+            // Reset animation to trigger fade-in again
+            card.classList.remove('fade-in');
+            // Force reflow
+            void card.offsetWidth;
+            card.classList.add('fade-in');
+            // Re-assign animation delays sequentially
+            card.style.animationDelay = `${visibleCount * 0.1}s`;
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  });
+</script>
+</body>
+</html>

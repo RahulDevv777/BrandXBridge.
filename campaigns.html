@@ -74,7 +74,7 @@ body{font-family:'Outfit',ui-sans-serif,system-ui,sans-serif;color:rgba(255,255,
           <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span class="text-white/80 font-medium">₹1.50</span>/view</div>
           <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg> Instagram, YouTube</div>
         </div>
-        <button class="w-full mt-auto flex justify-center items-center gap-2 text-[13px] rounded-xl bg-white text-[#0A0514] font-semibold py-3 hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_14px_rgba(255,255,255,0.1)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.15)]" onclick="this.innerHTML='<svg width=\'16\' height=\'16\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.5\'><polyline points=\'20 6 9 17 4 12\'/></svg> Joined';this.disabled=true;this.classList.add('opacity-60','pointer-events-none')">
+        <button class="w-full mt-auto flex justify-center items-center gap-2 text-[13px] rounded-xl bg-white text-[#0A0514] font-semibold py-3 hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_14px_rgba(255,255,255,0.1)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.15)]" onclick="openJoinModal(this, 'Zomato — Food Vlog')">
           <span>Join Campaign</span>
         </button>
       </div>
@@ -92,7 +92,7 @@ body{font-family:'Outfit',ui-sans-serif,system-ui,sans-serif;color:rgba(255,255,
           <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span class="text-white/80 font-medium">₹0.90</span>/view</div>
           <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> All platforms</div>
         </div>
-        <button class="w-full mt-auto flex justify-center items-center gap-2 text-[13px] rounded-xl bg-white text-[#0A0514] font-semibold py-3 hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_14px_rgba(255,255,255,0.1)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.15)]" onclick="this.innerHTML='<svg width=\'16\' height=\'16\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.5\'><polyline points=\'20 6 9 17 4 12\'/></svg> Joined';this.disabled=true;this.classList.add('opacity-60','pointer-events-none')">
+        <button class="w-full mt-auto flex justify-center items-center gap-2 text-[13px] rounded-xl bg-white text-[#0A0514] font-semibold py-3 hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_14px_rgba(255,255,255,0.1)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.15)]" onclick="openJoinModal(this, 'PhonePe — UPI Push')">
           <span>Join Campaign</span>
         </button>
       </div>
@@ -110,7 +110,7 @@ body{font-family:'Outfit',ui-sans-serif,system-ui,sans-serif;color:rgba(255,255,
           <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span class="text-white/80 font-medium">₹2.00</span>/view</div>
           <div class="flex items-center gap-1.5"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg> Instagram Reels</div>
         </div>
-        <button class="w-full mt-auto flex justify-center items-center gap-2 text-[13px] rounded-xl bg-white text-[#0A0514] font-semibold py-3 hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_14px_rgba(255,255,255,0.1)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.15)]" onclick="this.innerHTML='<svg width=\'16\' height=\'16\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2.5\'><polyline points=\'20 6 9 17 4 12\'/></svg> Joined';this.disabled=true;this.classList.add('opacity-60','pointer-events-none')">
+        <button class="w-full mt-auto flex justify-center items-center gap-2 text-[13px] rounded-xl bg-white text-[#0A0514] font-semibold py-3 hover:bg-white/90 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_4px_14px_rgba(255,255,255,0.1)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.15)]" onclick="openJoinModal(this, 'Lenskart — Try On')">
           <span>Join Campaign</span>
         </button>
       </div>
